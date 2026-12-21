@@ -1,0 +1,139 @@
+.edit-product-page {
+    width: 100%;
+}
+
+.edit-product-heading {
+    margin-bottom: 30px;
+}
+
+.edit-product-heading p {
+    color: #581618;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.edit-product-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #251b1b;
+    margin: 10px 0;
+}
+
+.edit-product-heading span {
+    color: #777;
+    font-size: 14px;
+}
+
+.edit-product-form {
+    background: white;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    border: 1px solid #e8e3dc;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.edit-form-group label {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.edit-form-group input,
+.edit-form-group select,
+.edit-form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.edit-form-group input:focus,
+.edit-form-group select:focus,
+.edit-form-group textarea:focus {
+    border-color: #581618;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.edit-current-image {
+    width: 130px;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid #eee;
+    margin: 10px 0;
+}
+
+.edit-new-arrival-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.edit-new-arrival-label input {
+    width: auto;
+    accent-color: #581618;
+}
+
+.edit-product-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.cancel-edit-button,
+.save-edit-button {
+    padding: 14px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.cancel-edit-button {
+    background: #eeeae4;
+    color: #333;
+}
+
+.save-edit-button {
+    background: #581618;
+    color: white;
+}
+
+.save-edit-button:hover {
+    background: #3f1012;
+}
+
+.save-edit-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.edit-product-error {
+    color: #c62828;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .edit-product-form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+}

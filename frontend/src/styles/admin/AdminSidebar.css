@@ -1,0 +1,71 @@
+.admin-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #251b1b;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.admin-sidebar-logo {
+    text-align: center;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #514343;
+}
+
+.admin-sidebar-logo h2 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.admin-sidebar-logo span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c5a4a4;
+}
+
+.admin-sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 35px;
+}
+
+.admin-sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    text-decoration: none;
+    color: #d5caca;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.admin-sidebar-menu a:hover,
+.admin-sidebar-menu a.active {
+    background: #581618;
+    color: white;
+}
+
+.admin-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: auto;
+    padding: 13px;
+    background: transparent;
+    border: none;
+    color: #d5caca;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.admin-logout-button:hover {
+    color: white;
+}

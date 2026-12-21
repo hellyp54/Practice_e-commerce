@@ -1,0 +1,63 @@
+.mega-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+
+    background: #fff;
+
+    border-top: 1px solid #eee;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+    z-index: 999;
+}
+
+.mega-menu-content {
+    padding: 35px 60px 45px;
+}
+
+.mega-menu-heading {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.mega-menu-columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.mega-menu-column h4 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.mega-menu-column a {
+    display: block;
+    color: #581618;
+    text-decoration: none;
+    font-size: 17px;
+    margin-bottom: 14px;
+    transition: 0.2s;
+}
+
+.mega-menu-column a:hover {
+    color: #581618;
+    text-decoration: underline;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .mega-menu {
+        display: none;
+    }
+
+}

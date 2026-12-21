@@ -1,0 +1,46 @@
+.admin-dashboard-heading {
+    margin-bottom: 35px;
+}
+
+.admin-dashboard-heading > p {
+    color: #581618;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.admin-dashboard-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin: 10px 0;
+    color: #251b1b;
+}
+
+.admin-dashboard-heading span {
+    color: #777;
+    font-size: 14px;
+}
+
+.admin-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid #e8e3dc;
+}
+
+.admin-stat-card h3 {
+    font-size: 15px;
+    color: #777;
+    font-weight: 400;
+}
+
+.admin-stat-card p {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #581618;
+    margin: 15px 0 0;
+}

@@ -1,0 +1,102 @@
+.shop-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    color: #581618;
+}
+
+.sidebar-section {
+    padding: 22px 0;
+    border-bottom: 1px solid #dedbd4;
+}
+
+.sidebar-section h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    letter-spacing: 1.2px;
+    margin-bottom: 18px;
+    color: #581618;
+}
+
+.sidebar-category {
+    margin-bottom: 15px;
+}
+
+.sidebar-category-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-category-heading a,
+.sidebar-subcategories a {
+    text-decoration: none;
+    color: #555;
+    font-size: 16px;
+}
+
+.sidebar-category-heading button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #581618;
+}
+
+.sidebar-subcategories {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 15px 0 5px 15px;
+}
+
+.sidebar-subcategories a {
+    font-size: 15px;
+}
+
+.sidebar-category-heading a:hover,
+.sidebar-subcategories a:hover,
+.active-category,
+.active-subcategory {
+    color: #581618 !important;
+    font-weight: 600;
+}
+
+.price-range {
+    width: 100%;
+    accent-color: #581618;
+    cursor: pointer;
+}
+
+.price-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-options label {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-options input,
+.filter-checkbox input {
+    margin-right: 8px;
+    accent-color: #581618;
+}
+
+.filter-checkbox {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+}

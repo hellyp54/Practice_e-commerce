@@ -1,0 +1,137 @@
+.category-landing-page {
+    background: #f5f4ef;
+    min-height: 100vh;
+    padding: 45px 5%;
+}
+
+/* HEADER */
+
+.category-landing-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.category-landing-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+    color: #581618;
+}
+
+.category-landing-header p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #777;
+    margin-top: 10px;
+}
+
+/* CATEGORY GRID */
+
+.category-landing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* CATEGORY CARD */
+
+.category-landing-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.category-landing-image {
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+}
+
+.category-landing-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.category-landing-card:hover img {
+    transform: scale(1.04);
+}
+
+/* CATEGORY INFORMATION */
+
+.category-landing-info {
+    padding: 18px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-landing-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #581618;
+}
+
+.category-landing-info span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #581618;
+}
+
+.sidebar-category-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-category-heading a {
+    flex: 1;
+}
+
+.sidebar-category-heading button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+}
+
+.sidebar-subcategories {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 15px 0 5px 15px;
+}
+
+.no-subcategories {
+    font-size: 13px;
+    color: #888;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .category-landing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-landing-image {
+        height: 380px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .category-landing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-landing-image {
+        height: 420px;
+    }
+
+}
