@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Trash2 } from "lucide-react";
 
 import api from "../../services/api";
-
 import "../../styles/admin/AddProduct.css";
+
+const CLOTHING_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "XXXL"];
+const SHOE_SIZES = ["39", "40", "41", "42", "43", "44"];
 
 const AddProduct = () => {
 
@@ -20,30 +23,130 @@ const AddProduct = () => {
         category: "",
         subcategory: "",
         color: "",
-        size: "",
+        size: [],
         fit: "",
         stock: 0,
         isNew: false
     });
 
-    const [image, setImage] = useState(null);
+    const [images, setImages] = useState([]);
+    const [draggedIndex, setDraggedIndex] = useState(null);
+
+    // GET AVAILABLE SIZES
+    const getAvailableSizes = () => {
+
+        const category = formData.category.trim().toLowerCase();
+
+        if (category === "clothing") {
+            return CLOTHING_SIZES;
+        }
+
+        if (category === "shoes") {
+            return SHOE_SIZES;
+        }
+
+        return [];
+    };
 
     // HANDLE INPUT
     const handleChange = (e) => {
 
         const { name, value, type, checked } = e.target;
 
-        setFormData({
-            ...formData,
-            [name]: type === "checkbox" ? checked : value
-        });
+        setFormData(prev => ({
+            ...prev,
+            [name]: type === "checkbox" ? checked : value,
+            ...(name === "category" ? { size: [] } : {})
+        }));
 
     };
 
-    // HANDLE IMAGE
+    // HANDLE SIZE SELECTION
+    const handleSizeChange = (size) => {
+
+        setFormData(prev => ({
+            ...prev,
+            size: prev.size.includes(size)
+                ? prev.size.filter(item => item !== size)
+                : [...prev.size, size]
+        }));
+
+    };
+
+    // HANDLE MULTIPLE IMAGES
     const handleImageChange = (e) => {
 
-        setImage(e.target.files[0]);
+        const selectedImages = Array.from(e.target.files);
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        const invalidImage = selectedImages.find(
+            image => !allowedTypes.includes(image.type)
+        );
+
+        if (invalidImage) {
+            alert("Only JPG, PNG and WEBP images are allowed.");
+            e.target.value = "";
+            return;
+        }
+
+        const oversizedImage = selectedImages.find(
+            image => image.size > 5 * 1024 * 1024
+        );
+
+        if (oversizedImage) {
+            alert("Each image must be smaller than 5MB.");
+            e.target.value = "";
+            return;
+        }
+
+        setImages(selectedImages);
+
+    };
+
+    // DELETE SELECTED IMAGE
+    const removeImage = (index) => {
+
+        setImages(prevImages =>
+            prevImages.filter((_, i) => i !== index)
+        );
+
+    };
+
+    // DRAG START
+    const handleDragStart = (index) => {
+        setDraggedIndex(index);
+    };
+
+    // ALLOW DROP
+    const handleDragOver = (e) => {
+        e.preventDefault();
+    };
+
+    // DROP AND REORDER
+    const handleDrop = (index) => {
+
+        if (draggedIndex === null || draggedIndex === index) {
+            return;
+        }
+
+        setImages(prevImages => {
+
+            const updatedImages = [...prevImages];
+
+            const [draggedImage] = updatedImages.splice(draggedIndex, 1);
+
+            updatedImages.splice(index, 0, draggedImage);
+
+            return updatedImages;
+
+        });
+
+        setDraggedIndex(null);
 
     };
 
@@ -66,26 +169,22 @@ const AddProduct = () => {
             data.append("category", formData.category.toLowerCase());
             data.append("subcategory", formData.subcategory.toLowerCase());
             data.append("color", formData.color);
-            data.append(
-                "size",
-                JSON.stringify(
-                    formData.size.split(",").map(size => size.trim()).filter(Boolean)
-                )
-            );
+
+            data.append("size", JSON.stringify(formData.size));
+
             data.append("fit", formData.fit);
             data.append("stock", formData.stock);
             data.append("isNew", formData.isNew);
 
-            if (image) {
-                data.append("image", image);
-            }
+            images.forEach(image => {
+                data.append("images", image);
+            });
 
             const token = localStorage.getItem("token");
 
             await api.post("/products", data, {
                 headers: {
-                    Authorization: `Bearer ${token}`,
-                    "Content-Type": "multipart/form-data"
+                    Authorization: `Bearer ${token}`
                 }
             });
 
@@ -146,7 +245,6 @@ const AddProduct = () => {
 
                 </div>
 
-
                 {/* DESCRIPTION */}
 
                 <div className="add-form-group full-width">
@@ -162,7 +260,6 @@ const AddProduct = () => {
                     />
 
                 </div>
-
 
                 {/* PRICE */}
 
@@ -183,7 +280,6 @@ const AddProduct = () => {
 
                 </div>
 
-
                 {/* GENDER */}
 
                 <div className="add-form-group">
@@ -201,7 +297,6 @@ const AddProduct = () => {
 
                 </div>
 
-
                 {/* CATEGORY */}
 
                 <div className="add-form-group">
@@ -213,12 +308,11 @@ const AddProduct = () => {
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
-                        placeholder="Example: clothing"
+                        placeholder="Example: clothing or shoes"
                         required
                     />
 
                 </div>
-
 
                 {/* SUBCATEGORY */}
 
@@ -237,7 +331,6 @@ const AddProduct = () => {
 
                 </div>
 
-
                 {/* COLOR */}
 
                 <div className="add-form-group">
@@ -254,25 +347,42 @@ const AddProduct = () => {
 
                 </div>
 
-
                 {/* SIZE */}
 
-                <div className="add-form-group">
+                {getAvailableSizes().length > 0 && (
 
-                    <label>Sizes</label>
+                    <div className="add-form-group full-width">
 
-                    <input
-                        type="text"
-                        name="size"
-                        value={formData.size}
-                        onChange={handleChange}
-                        placeholder="Example: S, M, L, XL"
-                    />
+                        <label>Available Sizes</label>
 
-                    <small>Separate sizes using commas.</small>
+                        <div className="admin-size-options">
 
-                </div>
+                            {getAvailableSizes().map(size => (
 
+                                <button
+                                    type="button"
+                                    key={size}
+                                    className={`admin-size-button ${
+                                        formData.size.includes(size)
+                                            ? "selected"
+                                            : ""
+                                    }`}
+                                    onClick={() => handleSizeChange(size)}
+                                >
+                                    {size}
+                                </button>
+
+                            ))}
+
+                        </div>
+
+                        <small>
+                            Select all sizes available for this product.
+                        </small>
+
+                    </div>
+
+                )}
 
                 {/* FIT */}
 
@@ -290,7 +400,6 @@ const AddProduct = () => {
 
                 </div>
 
-
                 {/* STOCK */}
 
                 <div className="add-form-group">
@@ -307,27 +416,62 @@ const AddProduct = () => {
 
                 </div>
 
-
-                {/* IMAGE */}
+                {/* PRODUCT IMAGES */}
 
                 <div className="add-form-group full-width">
 
-                    <label>Product Image</label>
+                    <label>Product Images</label>
 
                     <input
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
+                        multiple
                         onChange={handleImageChange}
                     />
 
-                    {image && (
-                        <p className="selected-image">
-                            Selected: {image.name}
-                        </p>
-                    )}
+                    <small>
+                        Drag images to change their order.
+                        Click the trash icon to remove an image.
+                    </small>
+
+                    <div className="admin-image-grid">
+
+                        {images.map((image, index) => (
+
+                            <div
+                                className="admin-image-item"
+                                key={`${image.name}-${index}`}
+                                draggable
+                                onDragStart={() => handleDragStart(index)}
+                                onDragOver={handleDragOver}
+                                onDrop={() => handleDrop(index)}
+                            >
+
+                                <img
+                                    src={URL.createObjectURL(image)}
+                                    alt={`Product ${index + 1}`}
+                                />
+
+                                <span className="admin-image-number">
+                                    {index + 1}
+                                </span>
+
+                                <button
+                                    type="button"
+                                    className="delete-image-button"
+                                    onClick={() => removeImage(index)}
+                                    title="Delete image"
+                                >
+                                    <Trash2 size={17} />
+                                </button>
+
+                            </div>
+
+                        ))}
+
+                    </div>
 
                 </div>
-
 
                 {/* NEW ARRIVAL */}
 
@@ -348,7 +492,6 @@ const AddProduct = () => {
 
                 </div>
 
-
                 {/* ERROR */}
 
                 {error && (
@@ -356,7 +499,6 @@ const AddProduct = () => {
                         {error}
                     </p>
                 )}
-
 
                 {/* BUTTONS */}
 

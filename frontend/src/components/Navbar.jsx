@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Search,
     UserRound,
@@ -10,12 +10,18 @@ import {
 
 import MegaMenu from "./MegaMenu";
 import "../styles/Navbar.css";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import wishlistService from "../services/wishlistService";
+import cartService from "../services/cartService";
 
 const Navbar = () => {
 
     const [activeMenu, setActiveMenu] = useState(null);
     const [mobileMenu, setMobileMenu] = useState(false);
+    const [wishlistCount, setWishlistCount] = useState(0);
+    const [cartCount, setCartCount] = useState(0);
+
+    const location = useLocation();
 
     const handleMenuEnter = (menu) => {
         setActiveMenu(menu);
@@ -25,6 +31,76 @@ const Navbar = () => {
         setActiveMenu(null);
     };
 
+    // FETCH WISHLIST COUNT
+    useEffect(() => {
+
+        const fetchWishlistCount = async () => {
+
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                setWishlistCount(0);
+                return;
+            }
+
+            try {
+                const response = await wishlistService.getWishlist();
+                setWishlistCount(response.wishlist?.length || 0);
+
+            } catch (error) {
+                console.error("Wishlist Count Error:", error);
+            }
+        };
+
+        fetchWishlistCount();
+
+        window.addEventListener("wishlistUpdated", fetchWishlistCount);
+
+        return () => {
+            window.removeEventListener("wishlistUpdated", fetchWishlistCount);
+        };
+
+    }, [location.pathname]);
+
+
+    // FETCH CART COUNT
+    useEffect(() => {
+
+        const fetchCartCount = async () => {
+
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                setCartCount(0);
+                return;
+            }
+
+            try {
+                const response = await cartService.getCart();
+
+                const totalQuantity = (response.cart || []).reduce(
+                    (total, item) => total + Number(item.quantity),
+                    0
+                );
+
+                setCartCount(totalQuantity);
+
+            } catch (error) {
+                console.error("Cart Count Error:", error);
+            }
+        };
+
+        fetchCartCount();
+
+        window.addEventListener("cartUpdated", fetchCartCount);
+
+        return () => {
+            window.removeEventListener("cartUpdated", fetchCartCount);
+        };
+
+    }, [location.pathname]);
+
+
     return (
         <header
             className="header"
@@ -33,7 +109,7 @@ const Navbar = () => {
 
             {/* Announcement Bar */}
             <div className="announcement-bar">
-                FREE SHIPPING ON ORDERS ABOVE ₹5,000
+                FREE SHIPPING ON ORDERS ABOVE $10
             </div>
 
 
@@ -50,9 +126,15 @@ const Navbar = () => {
 
 
                 {/* Logo */}
-
                 <div>
-                    <a href="/"><img src='/public/images/logo.png' alt="Logo" height="36" width={73} /></a>
+                    <a href="/">
+                        <img
+                            src="/images/logo.png"
+                            alt="Logo"
+                            height="36"
+                            width={73}
+                        />
+                    </a>
                 </div>
 
 
@@ -93,7 +175,7 @@ const Navbar = () => {
                 {/* Right Side Icons */}
                 <div className="navbar-icons">
 
-                    <Link to="/Search" aria-label="Account">
+                    <Link to="/Search" aria-label="Search">
                         <Search />
                     </Link>
 
@@ -101,12 +183,34 @@ const Navbar = () => {
                         <UserRound />
                     </Link>
 
-                    <Link to="/wishlist" aria-label="Wishlist">
+                    {/* Wishlist */}
+                    <Link
+                        to="/wishlist"
+                        className="navbar-wishlist"
+                        aria-label="Wishlist"
+                    >
                         <Heart />
+
+                        {wishlistCount > 0 && (
+                            <span className="wishlist-count">
+                                {wishlistCount}
+                            </span>
+                        )}
                     </Link>
 
-                    <Link to="/cart" aria-label="Shopping bag">
+                    {/* Shopping Bag */}
+                    <Link
+                        to="/cart"
+                        className="navbar-cart"
+                        aria-label="Shopping bag"
+                    >
                         <ShoppingBag />
+
+                        {cartCount > 0 && (
+                            <span className="cart-count">
+                                {cartCount}
+                            </span>
+                        )}
                     </Link>
 
                 </div>

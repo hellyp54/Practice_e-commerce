@@ -178,7 +178,7 @@ const ManageProducts = () => {
 
                                     <td>{product.gender}</td>
 
-                                    <td>₹{product.price}</td>
+                                    <td>${product.price}</td>
 
                                     <td>{product.stock}</td>
 

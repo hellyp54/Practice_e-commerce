@@ -5,7 +5,13 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import categoryService from "../../services/categoryService";
 import "../../styles/CategorySidebar.css";
 
-function CategorySidebar() {
+const SIZE_OPTIONS = {
+    clothing: ["XS", "S", "M", "L", "XL", "XXL"],
+    shoes: ["39", "40", "41", "42", "43", "44"],
+    accessories: ["One Size"]
+};
+
+function CategorySidebar({ filters, onFilterChange }) {
 
     const { gender, category, subcategory } = useParams();
 
@@ -13,6 +19,64 @@ function CategorySidebar() {
     const [subcategories, setSubcategories] = useState([]);
     const [openCategory, setOpenCategory] = useState(category || "");
     const [loading, setLoading] = useState(true);
+
+    const [selectedSizes, setSelectedSizes] = useState([]);
+    const [selectedColors, setSelectedColors] = useState([]);
+    const [selectedFits, setSelectedFits] = useState([]);
+
+    const [availableColors, setAvailableColors] = useState([]);
+    const [availableFits, setAvailableFits] = useState([]);
+
+    const [maxPrice, setMaxPrice] = useState(10000);
+
+    // GET SIZE OPTIONS BASED ON CATEGORY
+    const currentCategory = (category || openCategory || "").toLowerCase();
+
+    const sizeOptions = SIZE_OPTIONS[currentCategory] || [];
+
+    useEffect(() => {
+
+        const fetchFilters = async () => {
+            try {
+                const response = await categoryService.getProductFilters();
+
+                setAvailableColors(response.colors || []);
+                setAvailableFits(response.fits || []);
+
+            } catch (error) {
+                console.error("Filter Error:", error);
+            }
+        };
+
+        fetchFilters();
+
+    }, []);
+
+
+    useEffect(() => {
+
+        const fetchFilters = async () => {
+
+            try {
+
+                const response = await categoryService.getProductFilters();
+
+                setAvailableColors(response.colors || []);
+                setAvailableFits(response.fits || []);
+
+            } catch (error) {
+
+                console.error("Filter Error:", error);
+
+            }
+
+        };
+
+        fetchFilters();
+
+    }, []);
+
+    
 
     // FETCH CATEGORIES
     useEffect(() => {
@@ -39,12 +103,12 @@ function CategorySidebar() {
 
     }, [gender]);
 
-    // KEEP CURRENT CATEGORY OPEN WHEN ROUTE CHANGES
+    // KEEP CATEGORY OPEN
     useEffect(() => {
         setOpenCategory(category || "");
     }, [category]);
 
-    // FETCH SUBCATEGORIES WHEN CATEGORY EXPANDS
+    // FETCH SUBCATEGORIES
     useEffect(() => {
 
         const fetchSubcategories = async () => {
@@ -79,9 +143,25 @@ function CategorySidebar() {
     // TOGGLE CATEGORY
     const handleCategoryClick = (slug) => {
 
-        setOpenCategory((previous) =>
+        setOpenCategory(previous =>
             previous === slug ? "" : slug
         );
+
+    };
+
+    // HANDLE FILTER CHECKBOXES
+    const handleCheckboxChange = (type, value) => {
+
+        const currentValues = filters[type];
+
+        const updatedValues = currentValues.includes(value)
+            ? currentValues.filter(item => item !== value)
+            : [...currentValues, value];
+
+        onFilterChange({
+            ...filters,
+            [type]: updatedValues
+        });
 
     };
 
@@ -99,7 +179,7 @@ function CategorySidebar() {
 
                 <h3>CATEGORIES</h3>
 
-                {categories.map((item) => (
+                {categories.map(item => (
 
                     <div className="sidebar-category" key={item.id}>
 
@@ -135,7 +215,7 @@ function CategorySidebar() {
 
                             <div className="sidebar-subcategories">
 
-                                {subcategories.map((sub) => (
+                                {subcategories.map(sub => (
 
                                     <Link
                                         key={sub.slug}
@@ -169,44 +249,114 @@ function CategorySidebar() {
 
             {/* PRICE FILTER */}
 
-            <div className="sidebar-section">
+            {/* PRICE FILTER */}
+
+            <div className="sidebar-section price-filter">
 
                 <h3>PRICE</h3>
 
-                <input
-                    type="range"
-                    min="1000"
-                    max="10000"
-                    step="500"
-                    className="price-range"
-                    defaultValue="10000"
-                />
+                <div className="price-values">
+                    <span>${filters.minPrice}</span>
+                    <span>${filters.maxPrice}</span>
+                </div>
 
-                <div className="price-labels">
-                    <span>₹1,000</span>
-                    <span>₹10,000</span>
+                <div className="price-slider-container">
+
+                    <div className="price-slider-track"></div>
+
+                    <div
+                        className="price-slider-range"
+                        style={{
+                            left: `${((filters.minPrice - 1) / 199) * 100}%`,
+                            right: `${100 - ((filters.maxPrice - 1) / 199) * 100}%`
+                        }}
+                    ></div>
+
+                    <input
+                        type="range"
+                        min="1"
+                        max="200"
+                        value={filters.minPrice}
+                        onChange={(e) => {
+                            const value = Math.min(
+                                Number(e.target.value),
+                                filters.maxPrice - 1
+                            );
+
+                            onFilterChange({
+                                ...filters,
+                                minPrice: Math.max(1, value)
+                            });
+                        }}
+                        className="price-slider min-slider"
+                    />
+
+                    <input
+                        type="range"
+                        min="1"
+                        max="200"
+                        value={filters.maxPrice}
+                        onChange={(e) => {
+                            const value = Math.max(
+                                Number(e.target.value),
+                                filters.minPrice + 1
+                            );
+
+                            onFilterChange({
+                                ...filters,
+                                maxPrice: Math.min(200, value)
+                            });
+                        }}
+                        className="price-slider max-slider"
+                    />
+
+                </div>
+
+                <div className="price-slider-labels">
+                    <span>$1</span>
+                    <span>$200</span>
                 </div>
 
             </div>
 
             {/* SIZE FILTER */}
 
-            <div className="sidebar-section">
+            {sizeOptions.length > 0 && (
+
+                <div className="sidebar-section">
 
                 <h3>SIZE</h3>
 
                 <div className="filter-options">
 
-                    {["S", "M", "L", "XL", "XXL"].map(size => (
+                    {(category === "clothing"
+                        ? ["XS", "S", "M", "L", "XL", "XXL"]
+                        : category === "shoes"
+                            ? ["39", "40", "41", "42", "43", "44"]
+                            : category === "accessories"
+                                ? ["One Size"]
+                                : []
+                    ).map(size => (
+
                         <label key={size}>
-                            <input type="checkbox" value={size} />
+
+                            <input
+                                type="checkbox"
+                                checked={filters.size.includes(size)}
+                                onChange={() => handleCheckboxChange("size", size)}
+                            />
+
                             {size}
+
                         </label>
-                    ))}
+
+                ))}
 
                 </div>
 
-            </div>
+            </div>  
+
+            )}
 
             {/* COLOR FILTER */}
 
@@ -214,11 +364,20 @@ function CategorySidebar() {
 
                 <h3>COLOR</h3>
 
-                {["Black", "White", "Blue"].map(color => (
+                {availableColors.map(color => (
+
                     <label className="filter-checkbox" key={color}>
-                        <input type="checkbox" value={color} />
+
+                        <input
+                            type="checkbox"
+                            checked={filters.color.includes(color)}
+                            onChange={() => handleCheckboxChange("color", color)}
+                        />
+
                         {color}
+
                     </label>
+
                 ))}
 
             </div>
@@ -229,15 +388,23 @@ function CategorySidebar() {
 
                 <h3>FIT</h3>
 
-                {["Regular", "Slim", "Relaxed"].map(fit => (
+                {availableFits.map(fit => (
+
                     <label className="filter-checkbox" key={fit}>
-                        <input type="checkbox" value={fit} />
+
+                        <input
+                            type="checkbox"
+                            checked={filters.fit.includes(fit)}
+                            onChange={() => handleCheckboxChange("fit", fit)}
+                        />
+
                         {fit}
+
                     </label>
+
                 ))}
 
             </div>
-
         </aside>
 
     );

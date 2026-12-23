@@ -30,7 +30,18 @@ const getSubcategories = async (gender, category) => {
     }
 };
 
+const getProductFilters = async () => {
+    try {
+        const response = await api.get("/products/filters");
+        return response.data;
+    } catch (error) {
+        console.error("Product Filters Error:", error);
+        throw error;
+    }
+};
+
 export default {
     getCategories,
-    getSubcategories
+    getSubcategories,
+    getProductFilters
 };

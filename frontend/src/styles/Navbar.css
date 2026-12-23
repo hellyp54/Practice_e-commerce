@@ -6,11 +6,41 @@
 
 .header {
     width: 100%;
-    background-color: #f5f4ef;
-    position: relative;
+    /* position: fixed; */
+    top: 0;
+    left: 0;
     z-index: 1000;
+    background: transparent;
 }
 
+.navbar-wishlist {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.wishlist-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+
+    width: 18px;
+    height: 18px;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #c00000;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    border-radius: 50%;
+    z-index: 10;
+}
 /* Announcement Bar */
 
 .announcement-bar {
@@ -29,13 +59,10 @@
 .navbar-container {
     height: 85px;
     padding: 0 55px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    border-bottom: 1px solid #eeeeee;
-    background: #fff;
+    background: transparent;
 }
 
 
@@ -106,6 +133,26 @@
     cursor: pointer;
 }
 
+/* CART COUNT */
+
+.navbar-cart {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    background-color: black;
+    color: white;
+    font-size: 10px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 /* Responsive */
 
@@ -114,6 +161,7 @@
     .navbar-container {
         height: 70px;
         padding: 0 18px;
+        background: transparent;
     }
 
     .mobile-menu-btn {
