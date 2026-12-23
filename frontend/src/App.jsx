@@ -22,6 +22,9 @@ import EditProduct from "./pages/admin/EditProduct";
 import ManageCategories from "./pages/admin/ManageCategories";
 import AddCategory from "./pages/admin/AddCategory";
 import EditCategory from "./pages/admin/EditCategory";
+import ProductDetails from "./pages/ProductDetails";
+import Wishlist from "./pages/Wishlist";
+import Cart from "./pages/Cart";
 
 
 function App() {
@@ -46,12 +49,18 @@ function App() {
 
                 <Route path="/register" element={<Register />} />
 
+                {/* Shopping Cart */}
+                <Route path="/cart" element={<Cart />} />
+
                 <Route path="/:gender" element={<CategoryLandingPage />} />
 
                 <Route path="/:gender/:category" element={<ShopPage />} />
 
                 <Route path="/:gender/:category/:subcategory" element={<ShopPage />} />
 
+                <Route path="/product/:id" element={<ProductDetails />} />
+
+                <Route path="/wishlist" element={<Wishlist />} />
 
                 {/* ADMIN LOGIN */}
 
@@ -85,7 +94,6 @@ function App() {
                         <Route path="categories" element={<ManageCategories />} />
                         <Route path="categories/add" element={<AddCategory />} />
                         <Route path="categories/edit/:id" element={<EditCategory />} />
-
                     </Route>
 
                 </Route>

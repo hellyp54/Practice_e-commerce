@@ -2,17 +2,50 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const Product = require("./models/Product");
+const User = require("./models/User");
+const Wishlist = require("./models/Wishlist");
 const path = require("path");
 
 const { sequelize, connectDB } = require("./config/database");
 const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
+const wishlistRoutes = require("./routes/wishlistRoutes");
+const cartRoutes = require("./routes/cartRoutes");
+const Cart = require("./models/Cart");
 // console.log("SERVER FILE LOADED");
 // console.log("Product Routes Imported:", typeof productRoutes);
 // Check router
 // console.log("Router type:", typeof userRoutes);
 
+
+// WISHLIST RELATIONSHIPS
+
+// One User can have multiple Wishlist items
+User.hasMany(Wishlist, {
+    foreignKey: "userId",
+    onDelete: "CASCADE"
+});
+
+Wishlist.belongsTo(User, {
+    foreignKey: "userId"
+});
+
+// One Product can appear in multiple Wishlists
+Product.hasMany(Wishlist, {
+    foreignKey: "productId",
+    onDelete: "CASCADE"
+});
+
+Wishlist.belongsTo(Product, {
+    foreignKey: "productId"
+});
+// Cart Associations
+User.hasMany(Cart, { foreignKey: "userId", onDelete: "CASCADE" });
+Cart.belongsTo(User, { foreignKey: "userId" });
+
+Product.hasMany(Cart, { foreignKey: "productId", onDelete: "CASCADE" });
+Cart.belongsTo(Product, { foreignKey: "productId" });
 const app = express();
 // console.log("User Routes:", typeof userRoutes);
 // console.log("Product Routes:", typeof productRoutes);
@@ -26,7 +59,8 @@ app.use("/uploads",express.static(path.join(__dirname, "uploads")));
 app.use("/api/users", userRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
-
+app.use("/api/wishlist", wishlistRoutes);
+app.use("/api/cart", cartRoutes);
 
 // console.log("Imported userRoutes:", userRoutes);
 // console.log("Router type:", typeof userRoutes);

@@ -53,6 +53,11 @@ const Product = sequelize.define("Product", {
         type: DataTypes.STRING
     },
 
+    images: {
+        type: DataTypes.JSON,
+        allowNull: true
+    },
+
     isNew: {
         type: DataTypes.BOOLEAN,
         defaultValue: false

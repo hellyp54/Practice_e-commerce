@@ -26,6 +26,90 @@
     margin-top: 10px;
 }
 
+/* PRICE RANGE SLIDER */
+
+.price-filter {
+    margin-top: 25px;
+}
+
+.price-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.price-slider-container {
+    position: relative;
+    height: 25px;
+    display: flex;
+    align-items: center;
+}
+
+.price-slider-track {
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: #d5d5d5;
+    border-radius: 5px;
+}
+
+.price-slider-range {
+    position: absolute;
+    height: 3px;
+    background: #111;
+    border-radius: 5px;
+}
+
+.price-slider {
+    position: absolute;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    pointer-events: none;
+    height: 3px;
+    margin: 0;
+}
+
+.price-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    background: #111;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.price-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #111;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.min-slider {
+    z-index: 3;
+}
+
+.max-slider {
+    z-index: 4;
+}
+
+.price-slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #777;
+    margin-top: 8px;
+}
+
 /* TOOLBAR */
 
 .shop-toolbar {

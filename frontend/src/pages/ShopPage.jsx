@@ -5,7 +5,6 @@ import CategorySidebar from "../components/shop/CategorySidebar";
 import ProductCard from "../components/shop/ProductCard";
 
 import productService from "../services/productService";
-import { categories } from "../data/ShopData";
 import categoryService from "../services/categoryService";
 
 import "../styles/ShopPage.css";
@@ -18,22 +17,40 @@ function ShopPage() {
     const [subcategories, setSubcategories] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    // FILTER STATES
+    const [filters, setFilters] = useState({
+        color: [],
+        fit: [],
+        size: [],
+        minPrice:1,
+        maxPrice: 200
+    });
 
+    // HANDLE SIDEBAR FILTER CHANGES
+    const handleFilterChange = (updatedFilters) => {
+        setFilters(updatedFilters);
+    };
+
+    // FETCH PRODUCTS
     useEffect(() => {
 
-        const fetchShopData = async () => {
+        const fetchProducts = async () => {
 
             try {
 
                 setLoading(true);
 
-                // FETCH PRODUCTS
-
                 const productResponse = await productService.getProducts({
 
                     gender,
                     category,
-                    subcategory
+                    subcategory,
+
+                    color: filters.color.join(","),
+                    fit: filters.fit.join(","),
+                    size: filters.size.join(","),
+                    minPrice: filters.minPrice,
+                    maxPrice: filters.maxPrice
 
                 });
 
@@ -43,25 +60,9 @@ function ShopPage() {
 
                 setProducts(productList);
 
-
-                // FETCH CATEGORY INFORMATION
-
-                const categoryResponse =
-                    await categoryService.getCategories(gender);
-
-                const selectedCategory =
-                    categoryResponse.categories.find(
-                        item => item.slug === category
-                    );
-
-                setSubcategories(
-                    selectedCategory?.subcategories || []
-                );
-
             } catch (error) {
 
-                console.error("Shop Page Error:", error);
-
+                console.error("Shop Products Error:", error);
                 setProducts([]);
 
             } finally {
@@ -72,29 +73,58 @@ function ShopPage() {
 
         };
 
-        fetchShopData();
+        fetchProducts();
+
+    }, [gender, category, subcategory, filters]);
+
+    // FETCH CATEGORY INFORMATION
+    useEffect(() => {
+
+        const fetchCategoryInfo = async () => {
+
+            try {
+
+                const response = await categoryService.getCategories(gender);
+
+                const selectedCategory = response.categories?.find(
+                    item => item.slug === category
+                );
+
+                setSubcategories(
+                    selectedCategory?.subcategories || []
+                );
+
+            } catch (error) {
+
+                console.error("Category Information Error:", error);
+
+            }
+
+        };
+
+        if (gender && category) {
+            fetchCategoryInfo();
+        }
+
+    }, [gender, category]);
+
+    // RESET FILTERS WHEN CATEGORY CHANGES
+    useEffect(() => {
+
+        setFilters({
+            color: [],
+            fit: [],
+            size: [],
+            maxPrice: 10000
+        });
 
     }, [gender, category, subcategory]);
-
-
 
     return (
 
         <div className="shop-page">
 
             <div className="shop-breadcrumb">
-
-                {/* <Link to="/">Home</Link>
-
-                <span>/</span>
-
-                <Link to={`/${gender}`}>
-                    {gender.toUpperCase()}
-                </Link>
-
-                <span>/</span>
-                    
-                <span>{category}</span> */}
 
                 {subcategory && (
                     <>
@@ -105,7 +135,6 @@ function ShopPage() {
 
             </div>
 
-
             <div className="shop-page-header">
 
                 <h1>
@@ -114,34 +143,14 @@ function ShopPage() {
 
             </div>
 
-
-            {/* SUBCATEGORIES */}
-
-            {/* {!subcategory && (
-
-                <div className="subcategory-list">
-
-                    {subcategories.map((item) => (
-
-                        <Link
-                            key={item.slug}
-                            to={`/${gender}/${category}/${item.slug}`}
-                        >
-                            {item.name}
-                        </Link>
-
-                    ))}
-
-                </div>
-
-            )} */}
-
-
-            {/* PRODUCTS */}
+            {/* PRODUCTS AND SIDEBAR */}
 
             <div className="shop-layout">
 
-                <CategorySidebar />
+                <CategorySidebar
+                    filters={filters}
+                    onFilterChange={handleFilterChange}
+                />
 
                 <div className="shop-products">
 
@@ -153,7 +162,7 @@ function ShopPage() {
 
                         <div className="shop-products-grid">
 
-                            {products.map((product) => (
+                            {products.map(product => (
 
                                 <ProductCard
                                     key={product.id}
@@ -167,7 +176,9 @@ function ShopPage() {
                     ) : (
 
                         <p>No products found.</p>
+
                     )}
+
                 </div>
 
             </div>

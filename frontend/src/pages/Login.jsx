@@ -1,10 +1,13 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 
+import api from "../services/api";
 import "../styles/Login.css";
 
 const Login = () => {
+
+    const navigate = useNavigate();
 
     const [showPassword, setShowPassword] = useState(false);
 
@@ -13,6 +16,9 @@ const Login = () => {
         password: ""
     });
 
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -20,12 +26,35 @@ const Login = () => {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        console.log("Login Data:", formData);
+        try {
+            setLoading(true);
+            setError("");
 
-        // Backend API integration will come later
+            const response = await api.post("/users/login", formData);
+
+            const { token, user } = response.data;
+
+            // Save login information
+            localStorage.setItem("token", token);
+            localStorage.setItem("user", JSON.stringify(user));
+
+            // Redirect after login
+            navigate("/");
+
+        } catch (error) {
+            console.error("Login Error:", error);
+
+            setError(
+                error.response?.data?.message ||
+                "Login failed. Please try again."
+            );
+
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -49,7 +78,6 @@ const Login = () => {
 
                 </div>
 
-
                 <form onSubmit={handleSubmit} className="auth-form">
 
                     {/* Email */}
@@ -71,7 +99,6 @@ const Login = () => {
                         />
 
                     </div>
-
 
                     {/* Password */}
 
@@ -106,17 +133,21 @@ const Login = () => {
 
                     </div>
 
+                    {/* Error Message */}
+
+                    {error && (
+                        <p className="login-error">
+                            {error}
+                        </p>
+                    )}
 
                     {/* Remember Me */}
 
                     <div className="login-options">
 
                         <label className="remember-me">
-
                             <input type="checkbox" />
-
                             <span>Remember me</span>
-
                         </label>
 
                         <Link to="/forgot-password">
@@ -125,13 +156,15 @@ const Login = () => {
 
                     </div>
 
-
                     {/* Submit */}
 
-                    <button type="submit" className="auth-button">
-                        SIGN IN
+                    <button
+                        type="submit"
+                        className="auth-button"
+                        disabled={loading}
+                    >
+                        {loading ? "SIGNING IN..." : "SIGN IN"}
                     </button>
-
 
                     {/* Register Link */}
 
