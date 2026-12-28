@@ -1,3 +1,4 @@
+const messages = require("../message.json");
 const Category = require("../models/Category");
 
 // ADD CATEGORY
@@ -17,14 +18,14 @@ const addCategory = async (req, res) => {
         if (!name || !slug || !gender) {
             return res.status(400).json({
                 success: false,
-                message: "Name, slug and gender are required"
+                message: messages.nameSlugAndGenderAreRequired
             });
         }
 
         if (!["men", "women"].includes(gender)) {
             return res.status(400).json({
                 success: false,
-                message: "Gender must be men or women"
+                message: messages.genderMustBeMenOrWomen
             });
         }
 
@@ -53,7 +54,7 @@ const addCategory = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            message: "Category added successfully",
+            message: messages.categoryAddedSuccessfully,
             category
         });
 
@@ -63,7 +64,7 @@ const addCategory = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
 
     }
@@ -78,7 +79,7 @@ const getCategoryById = async (req, res) => {
         if (!category) {
             return res.status(404).json({
                 success: false,
-                message: "Category not found"
+                message: messages.categoryNotFound
             });
         }
 
@@ -90,7 +91,7 @@ const getCategoryById = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -103,7 +104,7 @@ const getCategoriesByGender = async (req, res) => {
         if (!["men", "women"].includes(gender)) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid gender"
+                message: messages.invalidGender
             });
         }
 
@@ -121,7 +122,7 @@ const getCategoriesByGender = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -134,7 +135,7 @@ const updateCategory = async (req, res) => {
         if (!category) {
             return res.status(404).json({
                 success: false,
-                message: "Category not found"
+                message: messages.categoryNotFound
             });
         }
 
@@ -168,14 +169,14 @@ const updateCategory = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Category updated successfully",
+            message: messages.categoryUpdatedSuccessfully,
             category
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -188,7 +189,7 @@ const deleteCategory = async (req, res) => {
         if (!category) {
             return res.status(404).json({
                 success: false,
-                message: "Category not found"
+                message: messages.categoryNotFound
             });
         }
 
@@ -196,13 +197,13 @@ const deleteCategory = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Category deleted successfully"
+            message: messages.categoryDeletedSuccessfully
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -215,7 +216,7 @@ const getSubcategories = async (req, res) => {
         if (!["men", "women"].includes(gender)) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid gender"
+                message: messages.invalidGender
             });
         }
 
@@ -230,7 +231,7 @@ const getSubcategories = async (req, res) => {
         if (!selectedCategory) {
             return res.status(404).json({
                 success: false,
-                message: "Category not found"
+                message: messages.categoryNotFound
             });
         }
 
@@ -253,7 +254,7 @@ const getSubcategories = async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };

@@ -1,3 +1,4 @@
+const messages = require("../message.json");
 const Wishlist = require("../models/Wishlist");
 const Product = require("../models/Product");
 
@@ -10,7 +11,7 @@ const addToWishlist = async (req, res) => {
         if (!productId) {
             return res.status(400).json({
                 success: false,
-                message: "Product ID is required"
+                message: messages.productIdIsRequired
             });
         }
 
@@ -20,7 +21,7 @@ const addToWishlist = async (req, res) => {
         if (!product) {
             return res.status(404).json({
                 success: false,
-                message: "Product not found"
+                message: messages.productNotFound
             });
         }
 
@@ -32,7 +33,7 @@ const addToWishlist = async (req, res) => {
         if (existingItem) {
             return res.status(409).json({
                 success: false,
-                message: "Product already exists in wishlist"
+                message: messages.productAlreadyExistsInWishlist
             });
         }
 
@@ -43,14 +44,14 @@ const addToWishlist = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            message: "Product added to wishlist",
+            message: messages.productAddedToWishlist,
             wishlistItem
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -79,7 +80,7 @@ const getWishlist = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -101,19 +102,19 @@ const removeFromWishlist = async (req, res) => {
         if (!deleted) {
             return res.status(404).json({
                 success: false,
-                message: "Wishlist item not found"
+                message: messages.wishlistItemNotFound
             });
         }
 
         res.status(200).json({
             success: true,
-            message: "Product removed from wishlist"
+            message: messages.productRemovedFromWishlist
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };

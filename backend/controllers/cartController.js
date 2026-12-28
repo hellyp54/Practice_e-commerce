@@ -1,3 +1,4 @@
+const messages = require("../message.json");
 const Cart = require("../models/Cart");
 const Product = require("../models/Product");
 
@@ -17,7 +18,7 @@ const addToCart = async (req, res) => {
         if (!productId || !Number.isInteger(Number(quantity)) || Number(quantity) < 1) {
             return res.status(400).json({
                 success: false,
-                message: "Valid product ID and quantity are required"
+                message: messages.validProductIdAndQuantityAreRequired
             });
         }
 
@@ -26,7 +27,7 @@ const addToCart = async (req, res) => {
         if (!product) {
             return res.status(404).json({
                 success: false,
-                message: "Product not found"
+                message: messages.productNotFound
             });
         }
 
@@ -44,14 +45,14 @@ const addToCart = async (req, res) => {
             if (!selectedSize) {
                 return res.status(400).json({
                     success: false,
-                    message: "Please select a size"
+                    message: messages.pleaseSelectASize
                 });
             }
 
             if (!availableSizes.includes(selectedSize)) {
                 return res.status(400).json({
                     success: false,
-                    message: "Selected size is not available"
+                    message: messages.selectedSizeIsNotAvailable
                 });
             }
         }
@@ -61,7 +62,7 @@ const addToCart = async (req, res) => {
         if (requestedQuantity > product.stock) {
             return res.status(400).json({
                 success: false,
-                message: "Requested quantity exceeds available stock"
+                message: messages.requestedQuantityExceedsAvailableStock
             });
         }
 
@@ -81,7 +82,7 @@ const addToCart = async (req, res) => {
             if (newQuantity > product.stock) {
                 return res.status(400).json({
                     success: false,
-                    message: "Requested quantity exceeds available stock"
+                    message: messages.requestedQuantityExceedsAvailableStock
                 });
             }
 
@@ -90,7 +91,7 @@ const addToCart = async (req, res) => {
 
             return res.status(200).json({
                 success: true,
-                message: "Cart quantity updated",
+                message: messages.cartQuantityUpdated,
                 cartItem: existingItem
             });
         }
@@ -104,14 +105,14 @@ const addToCart = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            message: "Product added to cart",
+            message: messages.productAddedToCart,
             cartItem
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -136,7 +137,7 @@ const getCart = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -152,7 +153,7 @@ const updateCartQuantity = async (req, res) => {
         if (!Number.isInteger(Number(quantity)) || Number(quantity) < 1) {
             return res.status(400).json({
                 success: false,
-                message: "Valid quantity is required"
+                message: messages.validQuantityIsRequired
             });
         }
 
@@ -164,14 +165,14 @@ const updateCartQuantity = async (req, res) => {
         if (!cartItem) {
             return res.status(404).json({
                 success: false,
-                message: "Cart item not found"
+                message: messages.cartItemNotFound
             });
         }
 
         if (Number(quantity) > cartItem.Product.stock) {
             return res.status(400).json({
                 success: false,
-                message: "Requested quantity exceeds available stock"
+                message: messages.requestedQuantityExceedsAvailableStock
             });
         }
 
@@ -180,14 +181,14 @@ const updateCartQuantity = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Cart quantity updated",
+            message: messages.cartQuantityUpdated,
             cartItem
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };
@@ -209,19 +210,19 @@ const removeFromCart = async (req, res) => {
         if (!deleted) {
             return res.status(404).json({
                 success: false,
-                message: "Cart item not found"
+                message: messages.cartItemNotFound
             });
         }
 
         res.status(200).json({
             success: true,
-            message: "Product removed from cart"
+            message: messages.productRemovedFromCart
         });
 
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
     }
 };

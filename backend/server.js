@@ -4,6 +4,8 @@ require("dotenv").config();
 const Product = require("./models/Product");
 const User = require("./models/User");
 const Wishlist = require("./models/Wishlist");
+const Order = require("./models/Order");
+const OrderItem = require("./models/OrderItem");
 const path = require("path");
 
 const { sequelize, connectDB } = require("./config/database");
@@ -11,7 +13,8 @@ const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
-const cartRoutes = require("./routes/cartRoutes");
+const cartRoutes = require("./routes/cartRoutes");  
+const orderRoutes = require("./routes/orderRoutes");    
 const Cart = require("./models/Cart");
 // console.log("SERVER FILE LOADED");
 // console.log("Product Routes Imported:", typeof productRoutes);
@@ -40,6 +43,36 @@ Product.hasMany(Wishlist, {
 Wishlist.belongsTo(Product, {
     foreignKey: "productId"
 });
+
+
+// ORDER ASSOCIATIONS
+
+User.hasMany(Order, {
+    foreignKey: "userId",
+    onDelete: "CASCADE"
+});
+
+Order.belongsTo(User, {
+    foreignKey: "userId"
+});
+
+Order.hasMany(OrderItem, {
+    foreignKey: "orderId",
+    onDelete: "CASCADE"
+});
+
+OrderItem.belongsTo(Order, {
+    foreignKey: "orderId"
+});
+
+Product.hasMany(OrderItem, {
+    foreignKey: "productId"
+});
+
+OrderItem.belongsTo(Product, {
+    foreignKey: "productId"
+});
+
 // Cart Associations
 User.hasMany(Cart, { foreignKey: "userId", onDelete: "CASCADE" });
 Cart.belongsTo(User, { foreignKey: "userId" });
@@ -61,6 +94,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/orders",orderRoutes);
 
 // console.log("Imported userRoutes:", userRoutes);
 // console.log("Router type:", typeof userRoutes);
