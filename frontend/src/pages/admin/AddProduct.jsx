@@ -211,26 +211,26 @@ const AddProduct = () => {
 
     return (
 
-        <div className="add-product-page">
+        <div className="add_product_page add_product_wrapper">
 
-            <div className="add-product-heading">
+            <div className="add_product_heading">
 
-                <p>INVENTORY</p>
+                <p className="detail_box">INVENTORY</p>
 
-                <h1>Add New Product</h1>
+                <h1 className="heading_box">Add New Product</h1>
 
                 <span>Add a new product to your fashion store.</span>
 
             </div>
 
             <form
-                className="add-product-form"
+                className="add_product_form"
                 onSubmit={handleSubmit}
             >
 
                 {/* PRODUCT NAME */}
 
-                <div className="add-form-group full-width">
+                <div className="add_form_group full_width">
 
                     <label>Product Name *</label>
 
@@ -247,7 +247,7 @@ const AddProduct = () => {
 
                 {/* DESCRIPTION */}
 
-                <div className="add-form-group full-width">
+                <div className="add_form_group full_width">
 
                     <label>Description</label>
 
@@ -263,7 +263,7 @@ const AddProduct = () => {
 
                 {/* PRICE */}
 
-                <div className="add-form-group">
+                <div className="add_form_group">
 
                     <label>Price ($) *</label>
 
@@ -282,7 +282,7 @@ const AddProduct = () => {
 
                 {/* GENDER */}
 
-                <div className="add-form-group">
+                <div className="add_form_group">
 
                     <label>Gender *</label>
 
@@ -299,7 +299,7 @@ const AddProduct = () => {
 
                 {/* CATEGORY */}
 
-                <div className="add-form-group">
+                <div className="add_form_group">
 
                     <label>Category *</label>
 
@@ -316,7 +316,7 @@ const AddProduct = () => {
 
                 {/* SUBCATEGORY */}
 
-                <div className="add-form-group">
+                <div className="add_form_group">
 
                     <label>Subcategory *</label>
 
@@ -333,7 +333,7 @@ const AddProduct = () => {
 
                 {/* COLOR */}
 
-                <div className="add-form-group">
+                <div className="add_form_group">
 
                     <label>Color</label>
 
@@ -351,18 +351,18 @@ const AddProduct = () => {
 
                 {getAvailableSizes().length > 0 && (
 
-                    <div className="add-form-group full-width">
+                    <div className="add_form_group full_width">
 
                         <label>Available Sizes</label>
 
-                        <div className="admin-size-options">
+                        <div className="admin_size_options">
 
                             {getAvailableSizes().map(size => (
 
                                 <button
                                     type="button"
                                     key={size}
-                                    className={`admin-size-button ${
+                                    className={`admin_size_button ${
                                         formData.size.includes(size)
                                             ? "selected"
                                             : ""
@@ -386,7 +386,7 @@ const AddProduct = () => {
 
                 {/* FIT */}
 
-                <div className="add-form-group">
+                <div className="add_form_group">
 
                     <label>Fit</label>
 
@@ -402,7 +402,7 @@ const AddProduct = () => {
 
                 {/* STOCK */}
 
-                <div className="add-form-group">
+                <div className="add_form_group">
 
                     <label>Stock Quantity</label>
 
@@ -418,7 +418,7 @@ const AddProduct = () => {
 
                 {/* PRODUCT IMAGES */}
 
-                <div className="add-form-group full-width">
+                <div className="add_form_group full_width">
 
                     <label>Product Images</label>
 
@@ -434,12 +434,12 @@ const AddProduct = () => {
                         Click the trash icon to remove an image.
                     </small>
 
-                    <div className="admin-image-grid">
+                    <div className="admin_image_grid">
 
                         {images.map((image, index) => (
 
                             <div
-                                className="admin-image-item"
+                                className="admin_image_item"
                                 key={`${image.name}-${index}`}
                                 draggable
                                 onDragStart={() => handleDragStart(index)}
@@ -452,13 +452,13 @@ const AddProduct = () => {
                                     alt={`Product ${index + 1}`}
                                 />
 
-                                <span className="admin-image-number">
+                                <span className="admin_image_number">
                                     {index + 1}
                                 </span>
 
                                 <button
                                     type="button"
-                                    className="delete-image-button"
+                                    className="delete_image_button"
                                     onClick={() => removeImage(index)}
                                     title="Delete image"
                                 >
@@ -475,9 +475,9 @@ const AddProduct = () => {
 
                 {/* NEW ARRIVAL */}
 
-                <div className="add-form-group full-width">
+                <div className="add_form_group full_width">
 
-                    <label className="new-arrival-label">
+                    <label className="new_arrival_label">
 
                         <input
                             type="checkbox"
@@ -495,18 +495,18 @@ const AddProduct = () => {
                 {/* ERROR */}
 
                 {error && (
-                    <p className="add-product-error full-width">
+                    <p className="add_product_error full_width detail_box">
                         {error}
                     </p>
                 )}
 
                 {/* BUTTONS */}
 
-                <div className="add-product-actions full-width">
+                <div className="add_product_actions full_width">
 
                     <button
                         type="button"
-                        className="cancel-product-button"
+                        className="cancel_product_button"
                         onClick={() => navigate("/admin/products")}
                     >
                         CANCEL
@@ -514,7 +514,7 @@ const AddProduct = () => {
 
                     <button
                         type="submit"
-                        className="save-product-button"
+                        className="save_product_button"
                         disabled={loading}
                     >
                         {loading ? "SAVING..." : "ADD PRODUCT"}

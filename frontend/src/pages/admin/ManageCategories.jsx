@@ -68,25 +68,25 @@ const ManageCategories = () => {
     };
 
     return (
-        <div className="manage-categories-page">
+        <div className="manage_categories_page manage_categories_wrapper">
 
-            <div className="categories-heading">
+            <div className="categories_heading">
                 <div>
-                    <p>CATEGORY MANAGEMENT</p>
-                    <h1>Manage Categories</h1>
+                    <p className="detail_box">CATEGORY MANAGEMENT</p>
+                    <h1 className="heading_box">Manage Categories</h1>
                     <span>Manage your store categories and subcategories.</span>
                 </div>
 
                 <Link
                     to="/admin/categories/add"
-                    className="add-category-button"
+                    className="add_category_button"
                 >
                     + ADD CATEGORY
                 </Link>
             </div>
 
             {/* GENDER FILTER */}
-            <div className="category-filter-tabs">
+            <div className="category_filter_tabs">
 
                 <button
                     className={gender === "men" ? "active" : ""}
@@ -105,15 +105,15 @@ const ManageCategories = () => {
             </div>
 
             {/* CATEGORY TABLE */}
-            <div className="categories-table-container">
+            <div className="categories_table_container">
 
                 {loading ? (
-                    <p className="category-loading">Loading categories...</p>
+                    <p className="category_loading detail_box">Loading categories...</p>
                 ) : categories.length === 0 ? (
-                    <p className="category-loading">No categories found.</p>
+                    <p className="category_loading detail_box">No categories found.</p>
                 ) : (
 
-                    <table className="categories-table">
+                    <table className="categories_table">
 
                         <thead>
                             <tr>
@@ -138,7 +138,7 @@ const ManageCategories = () => {
                                         <img
                                             src={`http://localhost:5000${category.image}`}
                                             alt={category.name}
-                                            className="category-table-image"
+                                            className="category_table_image"
                                         />
                                     </td>
 
@@ -149,7 +149,7 @@ const ManageCategories = () => {
                                     <td>{category.gender}</td>
 
                                     <td>
-                                        <div className="subcategory-list">
+                                        <div className="subcategory_list">
                                             {category.subcategories?.length > 0 ? (
                                                 category.subcategories.map((sub, index) => (
                                                     <span key={index}>
@@ -163,18 +163,18 @@ const ManageCategories = () => {
                                     </td>
 
                                     <td>
-                                        <div className="category-action-buttons">
+                                        <div className="category_action_buttons">
 
                                             <Link
                                                 to={`/admin/categories/edit/${category.id}`}
-                                                className="edit-category-button"
+                                                className="edit_category_button"
                                             >
                                                 EDIT
                                             </Link>
 
                                             <button
                                                 onClick={() => handleDelete(category.id)}
-                                                className="delete-category-button"
+                                                className="delete_category_button"
                                             >
                                                 DELETE
                                             </button>

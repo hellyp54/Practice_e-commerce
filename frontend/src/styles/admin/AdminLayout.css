@@ -1,10 +1,10 @@
-.admin-layout {
+.admin_layout {
     display: flex;
     min-height: 100vh;
     background: #f4f2ec;
 }
 
-.admin-main-content {
+.admin_main_content {
     flex: 1;
     min-width: 0;
     padding: 35px;

@@ -1,3 +1,4 @@
+const messages = require("../message.json");
 const Product = require("../models/Product");
 const { Op } = require("sequelize");
 const { sequelize } = require("../config/database");
@@ -122,7 +123,7 @@ const getAllProducts = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: "Failed to fetch products"
+            message: messages.failedToFetchProducts
         });
     }
 };
@@ -136,7 +137,7 @@ const getProductById = async (req, res) => {
         if (!product) {
             return res.status(404).json({
                 success: false,
-                message: "Product not found"
+                message: messages.productNotFound
             });
         }
 
@@ -148,7 +149,7 @@ const getProductById = async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: "Failed to fetch product"
+            message: messages.failedToFetchProduct
         });
     }
 };
@@ -183,7 +184,7 @@ const addProduct = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            message: "Product added successfully",
+            message: messages.productAddedSuccessfully,
             product
         });
 
@@ -193,7 +194,7 @@ const addProduct = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
 
     }
@@ -208,7 +209,7 @@ const updateProduct = async (req, res) => {
         if (!product) {
             return res.status(404).json({
                 success: false,
-                message: "Product not found"
+                message: messages.productNotFound
             });
         }
 
@@ -256,7 +257,7 @@ const updateProduct = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Product updated successfully",
+            message: messages.productUpdatedSuccessfully,
             product
         });
 
@@ -266,7 +267,7 @@ const updateProduct = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
 
     }
@@ -280,7 +281,7 @@ const deleteProduct = async (req, res) => {
         if (!product) {
             return res.status(404).json({
                 success: false,
-                message: "Product not found"
+                message: messages.productNotFound
             });
         }
 
@@ -288,7 +289,7 @@ const deleteProduct = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Product deleted successfully"
+            message: messages.productDeletedSuccessfully
         });
 
     } catch (error) {
@@ -296,7 +297,7 @@ const deleteProduct = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: "Failed to delete product"
+            message: messages.failedToDeleteProduct
         });
     }
 };
@@ -344,7 +345,7 @@ const getProductFilters = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: error.message
+            message: messages.somethingWentWrong
         });
 
     }

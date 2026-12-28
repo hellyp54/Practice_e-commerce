@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import cartService from "../services/cartService";
 import "../styles/Cart.css";
+import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
 
     const [cartItems, setCartItems] = useState([]);
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
 
     // FETCH CART
     const fetchCart = async () => {
@@ -55,27 +57,27 @@ const Cart = () => {
     }, 0);
 
     if (loading) {
-        return <div className="cart-loading">Loading your shopping bag...</div>;
+        return <div className="cart_loading">Loading your shopping bag...</div>;
     }
 
     return (
-        <div className="cart-page">
+        <div className="cart_page cart_wrapper">
 
-            <h1>SHOPPING BAG</h1>
+            <h1 className="heading_box">SHOPPING BAG</h1>
 
             {cartItems.length === 0 ? (
 
-                <div className="empty-cart">
-                    <h2>Your shopping bag is empty</h2>
-                    <p>Discover something you'll love.</p>
+                <div className="empty_cart">
+                    <h2 className="heading_box">Your shopping bag is empty</h2>
+                    <p className="detail_box">Discover something you'll love.</p>
                     <a href="/men">CONTINUE SHOPPING</a>
                 </div>
 
             ) : (
 
-                <div className="cart-container">
+                <div className="cart_container">
 
-                    <div className="cart-items">
+                    <div className="cart_items">
 
                         {cartItems.map((item) => {
 
@@ -84,28 +86,28 @@ const Cart = () => {
                             if (!product) return null;
 
                             return (
-                                <div className="cart-item" key={item.id}>
+                                <div className="cart_item" key={item.id}>
 
-                                    <div className="cart-product-image">
+                                    <div className="cart_product_image">
                                         <img
                                             src={`http://localhost:5000${product.image}`}
                                             alt={product.name}
                                         />
                                     </div>
 
-                                    <div className="cart-product-details">
+                                    <div className="cart_product_details">
 
-                                        <h3>{product.name}</h3>
+                                        <h3 className="heading_box">{product.name}</h3>
 
-                                        <p className="cart-price">
+                                        <p className="cart_price detail_box">
                                             ${Number(product.price).toLocaleString("en-IN")}
                                         </p>
 
                                         {item.selectedSize && (
-                                            <p>Size: {item.selectedSize}</p>
+                                            <p className="detail_box">Size: {item.selectedSize}</p>
                                         )}
 
-                                        <div className="cart-quantity">
+                                        <div className="cart_quantity">
 
                                             <button
                                                 onClick={() =>
@@ -135,7 +137,7 @@ const Cart = () => {
                                         </div>
 
                                         <button
-                                            className="cart-remove"
+                                            className="cart_remove"
                                             onClick={() => handleRemove(item.id)}
                                         >
                                             REMOVE
@@ -149,32 +151,35 @@ const Cart = () => {
 
                     </div>
 
-                    <div className="cart-summary">
+                    <div className="cart_summary">
 
-                        <h2>ORDER SUMMARY</h2>
+                        <h2 className="heading_box">ORDER SUMMARY</h2>
 
-                        <div className="summary-row">
+                        <div className="summary_row">
                             <span>Subtotal</span>
                             <span>${subtotal.toLocaleString("en-IN")}</span>
                         </div>
 
-                        <div className="summary-row">
+                        <div className="summary_row">
                             <span>Delivery</span>
                             <span>FREE</span>
                         </div>
 
                         <hr />
 
-                        <div className="summary-row summary-total">
+                        <div className="summary_row summary_total">
                             <span>Total</span>
                             <span>${subtotal.toLocaleString("en-IN")}</span>
                         </div>
 
-                        <button className="checkout-button">
+                        <button
+                            className="checkout_button"
+                            onClick={() => navigate("/checkout")}
+                        >
                             PROCEED TO CHECKOUT
                         </button>
 
-                        <a href="/men" className="continue-shopping">
+                        <a href="/men" className="continue_shopping">
                             CONTINUE SHOPPING
                         </a>
 

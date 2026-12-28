@@ -25,6 +25,9 @@ import EditCategory from "./pages/admin/EditCategory";
 import ProductDetails from "./pages/ProductDetails";
 import Wishlist from "./pages/Wishlist";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import OrderSuccess from "./pages/OrderSuccess";
+import MyOrders from "./pages/MyOrders";
 
 
 function App() {
@@ -49,6 +52,14 @@ function App() {
 
                 <Route path="/register" element={<Register />} />
 
+                <Route
+                    path="/my-account"
+                    element={<div style={{ padding: "60px", textAlign: "center" }}>
+                        <h2 className="heading_box">MY ACCOUNT</h2>
+                        <p className="detail_box">Account settings will appear here.</p>
+                    </div>}
+                />
+
                 {/* Shopping Cart */}
                 <Route path="/cart" element={<Cart />} />
 
@@ -61,6 +72,12 @@ function App() {
                 <Route path="/product/:id" element={<ProductDetails />} />
 
                 <Route path="/wishlist" element={<Wishlist />} />
+
+                <Route path="/checkout" element={<Checkout />} />
+
+                <Route path="/order-success/:id" element={<OrderSuccess />} />
+
+                <Route path="/my-orders" element={<MyOrders />} />
 
                 {/* ADMIN LOGIN */}
 

@@ -43,21 +43,21 @@ const Register = () => {
 
     return (
 
-        <div className="register-page">
+        <div className="register_page register_wrapper">
 
-            <div className="register-container">
+            <div className="register_container">
 
                 {/* Heading */}
 
-                <div className="register-heading">
+                <div className="register_heading">
 
-                    <p className="register-subtitle">
+                    <p className="register_subtitle detail_box">
                         JOIN OUR WORLD
                     </p>
 
-                    <h1>Create Account</h1>
+                    <h1 className="heading_box">Create Account</h1>
 
-                    <p>
+                    <p className="detail_box">
                         Create an account to discover our collections
                         and enjoy a personalized shopping experience.
                     </p>
@@ -66,15 +66,15 @@ const Register = () => {
 
 
                 <form
-                    className="register-form"
+                    className="register_form"
                     onSubmit={handleSubmit}
                 >
 
                     {/* First and Last Name */}
 
-                    <div className="name-fields">
+                    <div className="name_fields">
 
-                        <div className="form-group">
+                        <div className="form_group">
 
                             <label>First Name</label>
 
@@ -90,7 +90,7 @@ const Register = () => {
                         </div>
 
 
-                        <div className="form-group">
+                        <div className="form_group">
 
                             <label>Last Name</label>
 
@@ -110,7 +110,7 @@ const Register = () => {
 
                     {/* Email */}
 
-                    <div className="form-group">
+                    <div className="form_group">
 
                         <label>Email Address</label>
 
@@ -128,11 +128,11 @@ const Register = () => {
 
                     {/* Password */}
 
-                    <div className="form-group">
+                    <div className="form_group">
 
                         <label>Password</label>
 
-                        <div className="password-wrapper">
+                        <div className="password_wrapper">
 
                             <input
                                 type={showPassword ? "text" : "password"}
@@ -146,7 +146,7 @@ const Register = () => {
 
                             <button
                                 type="button"
-                                className="password-toggle"
+                                className="password_toggle"
                                 onClick={() => setShowPassword(!showPassword)}
                             >
                                 {showPassword ? <EyeOff /> : <Eye />}
@@ -159,11 +159,11 @@ const Register = () => {
 
                     {/* Confirm Password */}
 
-                    <div className="form-group">
+                    <div className="form_group">
 
                         <label>Confirm Password</label>
 
-                        <div className="password-wrapper">
+                        <div className="password_wrapper">
 
                             <input
                                 type={showConfirmPassword ? "text" : "password"}
@@ -177,7 +177,7 @@ const Register = () => {
 
                             <button
                                 type="button"
-                                className="password-toggle"
+                                className="password_toggle"
                                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                             >
                                 {showConfirmPassword ? <EyeOff /> : <Eye />}
@@ -190,7 +190,7 @@ const Register = () => {
 
                     {/* Terms */}
 
-                    <div className="terms-checkbox">
+                    <div className="terms_checkbox">
 
                         <input
                             type="checkbox"
@@ -209,7 +209,7 @@ const Register = () => {
 
                     <button
                         type="submit"
-                        className="register-button"
+                        className="register_button"
                     >
                         CREATE ACCOUNT
                     </button>
@@ -217,9 +217,9 @@ const Register = () => {
 
                     {/* Login Link */}
 
-                    <div className="register-footer">
+                    <div className="register_footer">
 
-                        <p>
+                        <p className="detail_box">
                             Already have an account?
                         </p>
 

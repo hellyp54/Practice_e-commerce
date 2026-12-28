@@ -198,25 +198,25 @@ const EditCategory = () => {
     };
 
     if (loading) {
-        return <p>Loading category details...</p>;
+        return <p className="detail_box">Loading category details...</p>;
     }
 
     return (
-        <div className="add-category-page">
+        <div className="add_category_page add_category_wrapper">
 
-            <div className="add-category-heading">
-                <p>CATEGORY MANAGEMENT</p>
-                <h1>Edit Category</h1>
+            <div className="add_category_heading">
+                <p className="detail_box">CATEGORY MANAGEMENT</p>
+                <h1 className="heading_box">Edit Category</h1>
                 <span>Update category information and subcategories.</span>
             </div>
 
             <form
-                className="add-category-form"
+                className="add_category_form"
                 onSubmit={handleSubmit}
             >
 
                 {/* CATEGORY NAME */}
-                <div className="category-form-group">
+                <div className="category_form_group">
                     <label>Category Name</label>
 
                     <input
@@ -229,7 +229,7 @@ const EditCategory = () => {
                 </div>
 
                 {/* CATEGORY SLUG */}
-                <div className="category-form-group">
+                <div className="category_form_group">
                     <label>Category Slug</label>
 
                     <input
@@ -242,7 +242,7 @@ const EditCategory = () => {
                 </div>
 
                 {/* GENDER */}
-                <div className="category-form-group">
+                <div className="category_form_group">
                     <label>Gender</label>
 
                     <select
@@ -256,7 +256,7 @@ const EditCategory = () => {
                 </div>
 
                 {/* CURRENT IMAGE */}
-                <div className="category-form-group">
+                <div className="category_form_group">
                     <label>Current Category Image</label>
 
                     {currentImage ? (
@@ -275,7 +275,7 @@ const EditCategory = () => {
                 </div>
 
                 {/* NEW IMAGE */}
-                <div className="category-form-group">
+                <div className="category_form_group">
                     <label>Change Category Image</label>
 
                     <input
@@ -291,10 +291,10 @@ const EditCategory = () => {
                 </div>
 
                 {/* SUBCATEGORIES */}
-                <div className="subcategory-section">
+                <div className="subcategory_section">
 
-                    <div className="subcategory-heading">
-                        <h3>Subcategories</h3>
+                    <div className="subcategory_heading">
+                        <h3 className="heading_box">Subcategories</h3>
 
                         <button
                             type="button"
@@ -305,7 +305,7 @@ const EditCategory = () => {
                     </div>
 
                     {subcategories.map((subcategory, index) => (
-                        <div className="subcategory-row" key={index}>
+                        <div className="subcategory_row" key={index}>
 
                             <input
                                 type="text"
@@ -335,7 +335,7 @@ const EditCategory = () => {
 
                             <button
                                 type="button"
-                                className="remove-subcategory-button"
+                                className="remove_subcategory_button"
                                 onClick={() => removeSubcategory(index)}
                             >
                                 REMOVE
@@ -348,17 +348,17 @@ const EditCategory = () => {
 
                 {/* ERROR */}
                 {error && (
-                    <p className="add-category-error">
+                    <p className="add_category_error detail_box">
                         {error}
                     </p>
                 )}
 
                 {/* ACTIONS */}
-                <div className="add-category-actions">
+                <div className="add_category_actions">
 
                     <button
                         type="button"
-                        className="cancel-category-button"
+                        className="cancel_category_button"
                         onClick={() => navigate("/admin/categories")}
                     >
                         CANCEL
@@ -366,7 +366,7 @@ const EditCategory = () => {
 
                     <button
                         type="submit"
-                        className="save-category-button"
+                        className="save_category_button"
                         disabled={saving}
                     >
                         {saving ? "UPDATING..." : "UPDATE CATEGORY"}

@@ -1,4 +1,4 @@
-.mega-menu {
+.mega_menu {
     position: absolute;
     top: 100%;
     left: 0;
@@ -13,31 +13,31 @@
     z-index: 999;
 }
 
-.mega-menu-content {
+.mega_menu_content {
     padding: 35px 60px 45px;
 }
 
-.mega-menu-heading {
+.mega_menu_heading {
     font-size: 17px;
     font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 30px;
 }
 
-.mega-menu-columns {
+.mega_menu_columns {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 40px;
 }
 
-.mega-menu-column h4 {
+.mega_menu_column h4 {
     font-size: 17px;
     font-weight: 700;
     letter-spacing: 1px;
     margin-bottom: 20px;
 }
 
-.mega-menu-column a {
+.mega_menu_column a {
     display: block;
     color: #581618;
     text-decoration: none;
@@ -46,7 +46,7 @@
     transition: 0.2s;
 }
 
-.mega-menu-column a:hover {
+.mega_menu_column a:hover {
     color: #581618;
     text-decoration: underline;
 }
@@ -56,7 +56,7 @@
 
 @media (max-width: 768px) {
 
-    .mega-menu {
+    .mega_menu {
         display: none;
     }
 

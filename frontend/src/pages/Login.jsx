@@ -59,30 +59,30 @@ const Login = () => {
 
     return (
 
-        <div className="auth-page">
+        <div className="auth_page auth_wrapper">
 
-            <div className="auth-container">
+            <div className="auth_container">
 
-                <div className="auth-heading">
+                <div className="auth_heading">
 
-                    <p className="auth-subtitle">
+                    <p className="auth_subtitle detail_box">
                         WELCOME BACK
                     </p>
 
-                    <h1>Sign In</h1>
+                    <h1 className="heading_box">Sign In</h1>
 
-                    <p className="auth-description">
+                    <p className="auth_description detail_box">
                         Sign in to access your account and enjoy
                         a personalized shopping experience.
                     </p>
 
                 </div>
 
-                <form onSubmit={handleSubmit} className="auth-form">
+                <form onSubmit={handleSubmit} className="auth_form">
 
                     {/* Email */}
 
-                    <div className="form-group">
+                    <div className="form_group">
 
                         <label htmlFor="email">
                             Email Address
@@ -102,13 +102,13 @@ const Login = () => {
 
                     {/* Password */}
 
-                    <div className="form-group">
+                    <div className="form_group">
 
                         <label htmlFor="password">
                             Password
                         </label>
 
-                        <div className="password-wrapper">
+                        <div className="password_wrapper">
 
                             <input
                                 type={showPassword ? "text" : "password"}
@@ -122,7 +122,7 @@ const Login = () => {
 
                             <button
                                 type="button"
-                                className="password-toggle"
+                                className="password_toggle"
                                 onClick={() => setShowPassword(!showPassword)}
                                 aria-label="Toggle password visibility"
                             >
@@ -136,16 +136,16 @@ const Login = () => {
                     {/* Error Message */}
 
                     {error && (
-                        <p className="login-error">
+                        <p className="login_error detail_box">
                             {error}
                         </p>
                     )}
 
                     {/* Remember Me */}
 
-                    <div className="login-options">
+                    <div className="login_options">
 
-                        <label className="remember-me">
+                        <label className="remember_me">
                             <input type="checkbox" />
                             <span>Remember me</span>
                         </label>
@@ -160,7 +160,7 @@ const Login = () => {
 
                     <button
                         type="submit"
-                        className="auth-button"
+                        className="auth_button"
                         disabled={loading}
                     >
                         {loading ? "SIGNING IN..." : "SIGN IN"}
@@ -168,9 +168,9 @@ const Login = () => {
 
                     {/* Register Link */}
 
-                    <div className="auth-footer">
+                    <div className="auth_footer">
 
-                        <p>
+                        <p className="detail_box">
                             Don't have an account?
                         </p>
 
