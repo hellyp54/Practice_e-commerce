@@ -45,28 +45,28 @@ const Home = () => {
 
     return (
 
-        <main className="home-page">
+        <main className="home_page home_wrapper">
 
             {/* HERO SECTION */}
 
-            <section className="hero-section">
+            <section className="hero_section">
 
                 <img
                     src="/public/images/main.avif"
                     alt="Fashion Collection"
-                    className="hero-image"
+                    className="hero_image"
                 />
 
-                <div className="hero-content">
+                <div className="hero_content">
 
-                    <h1 className="hero-title">
+                    <h1 className="hero_title heading_box">
                         Style, Redefined
                     </h1>
-                    <p>
+                    <p className="detail_box">
                         Uncomplicated, essential pieces <br></br>you'll reach for again and again
                     </p>
 
-                    <a href="/new-arrivals" className="hero-button">
+                    <a href="/new-arrivals" className="hero_button">
                         DISCOVER NOW
                     </a>
 
@@ -76,41 +76,41 @@ const Home = () => {
 
             {/* CATEGORY SECTION */}
 
-            <section className="category-section">
+            <section className="category_section">
 
-                <div className="section-heading">
-                    <h2>The Collections</h2>
-                    <p>Explore Our latest arrivals in men, women and accessories</p>
+                <div className="section_heading">
+                    <h2 className="heading_box">The Collections</h2>
+                    <p className="detail_box">Explore Our latest arrivals in men, women and accessories</p>
                 </div>
 
 
-                <div className="category-grid">
-                    <div className="category-card">
+                <div className="category_grid">
+                    <div className="category_card">
                         <img
                             src="/public/images/hero-men.avif"
                             alt="Men Collection"
                         />
-                        <div className="category-content">
+                        <div className="category_content">
                             <a href="/men">SHOP MEN</a>
                         </div>
                     </div>
 
-                    <div className="category-card">
+                    <div className="category_card">
                         <img
                             src="/public/images/socks_ootd.avif"
                             alt="Accesories"
                         />
-                        <div className="category-content">
+                        <div className="category_content">
                             <a href="/accessories">SHOP ACCESSORIES</a>
                         </div>
                     </div>
 
-                    <div className="category-card">
+                    <div className="category_card">
                         <img
                             src="/public/images/hero-women.avif"
                             alt="Women Collection"
                         />
-                        <div className="category-content">
+                        <div className="category_content">
                             <a href="/women">SHOP WOMEN</a>
                         </div>
                     </div>
@@ -119,34 +119,34 @@ const Home = () => {
             </section>
 
             {/* CATEGORY SECTION */}
-            <section className="category2-section">
+            <section className="category2_section">
 
-                <div className="section-heading">
-                    <h2>Most Coveted</h2>
+                <div className="section_heading">
+                    <h2 className="heading_box">Most Coveted</h2>
                 </div>
 
 
-                <div className="category2-grid">
-                    <div className="category2-card">
+                <div className="category2_grid">
+                    <div className="category2_card">
                         <img
                             src="/public/images/category1.avif"
                             alt="Men Collection"
                         />
-                        <div className="category2-content">
-                            <p>The Perfect Trouser</p>
-                            <p>Impeccably tailored for a modern fit. The<br></br> cornerstone of a versatile wardrobe.</p>
+                        <div className="category2_content">
+                            <p className="detail_box">The Perfect Trouser</p>
+                            <p className="detail_box">Impeccably tailored for a modern fit. The<br></br> cornerstone of a versatile wardrobe.</p>
                             <a href="/men">SHOP MEN</a>
                         </div>
                     </div>
 
-                    <div className="category2-card">
+                    <div className="category2_card">
                         <img
                             src="/public/images/category2.avif"
                             alt="Women Collection"
                         />
-                        <div className="category2-content">
-                            <p>The Statement Dress</p>
-                            <p>A study in modern elegance. Effortlessly<br></br> transitions from work to evening.</p>
+                        <div className="category2_content">
+                            <p className="detail_box">The Statement Dress</p>
+                            <p className="detail_box">A study in modern elegance. Effortlessly<br></br> transitions from work to evening.</p>
                             <a href="/women">SHOP WOMEN</a>
                         </div>
                     </div>
@@ -154,49 +154,49 @@ const Home = () => {
 
             </section>
 
-            <section className="collection-section">
+            <section className="collection_section">
 
                 {/* Left Large Card */}
-                <div className="card-left">
+                <div className="card_left">
                     <img src="/public/images/ootd.avif" alt="Collection" />
-                    <div className="shop-look-text">Shop the look</div>
+                    <div className="shop_look_text">Shop the look</div>
                 </div>
 
                 {/* Right Side - 4 Cards */}
-                <div className="card-right">
+                <div className="card_right">
 
-                    <div className="collection-card">
-                        <img src="/public/images/bottom_ootd.avif" className="image-one" alt="Women" />
-                        <img src="/public/images/bottom.avif" className="image-two" alt="Women" />
-                        <div className="collection-card-text">
-                            <h3>Relaxed Straight-Leg Trousers</h3>
+                    <div className="collection_card">
+                        <img src="/public/images/bottom_ootd.avif" className="image_one" alt="Women" />
+                        <img src="/public/images/bottom.avif" className="image_two" alt="Women" />
+                        <div className="collection_card_text">
+                            <h3 className="heading_box">Relaxed Straight-Leg Trousers</h3>
                             <span>$78.00</span>
                         </div>
                     </div>
 
-                    <div className="collection-card">
-                        <img src="/public/images/top_ootd.avif" className="image-one" alt="Men" />
-                        <img src="/public/images/top.avif" className="image-two" alt="Men" />
-                        <div className="collection-card-text">
-                            <h3>Classic Cotton Baby Tee</h3>
+                    <div className="collection_card">
+                        <img src="/public/images/top_ootd.avif" className="image_one" alt="Men" />
+                        <img src="/public/images/top.avif" className="image_two" alt="Men" />
+                        <div className="collection_card_text">
+                            <h3 className="heading_box">Classic Cotton Baby Tee</h3>
                             <span>$29.00</span>
                         </div>  
                     </div>
 
-                    <div className="collection-card">
-                        <img src="/public/images/coat_ootd.avif" className="image-one" alt="Accessories" />
-                        <img src="/public/images/coat.avif" className="image-two" alt="Accessories" />
-                        <div className="collection-card-text">
-                            <h3>Classic Trench Coat</h3>
+                    <div className="collection_card">
+                        <img src="/public/images/coat_ootd.avif" className="image_one" alt="Accessories" />
+                        <img src="/public/images/coat.avif" className="image_two" alt="Accessories" />
+                        <div className="collection_card_text">
+                            <h3 className="heading_box">Classic Trench Coat</h3>
                             <span>$129.00</span>
                         </div>
                     </div>
 
-                    <div className="collection-card">
-                        <img src="/public/images/socks_ootd.avif" className="image-one" alt="New Arrivals" />
-                        <img src="/public/images/socks.avif" className="image-two" alt="New Arrivals" />
-                        <div className="collection-card-text">
-                            <h3>Ribbed wool socks</h3>
+                    <div className="collection_card">
+                        <img src="/public/images/socks_ootd.avif" className="image_one" alt="New Arrivals" />
+                        <img src="/public/images/socks.avif" className="image_two" alt="New Arrivals" />
+                        <div className="collection_card_text">
+                            <h3 className="heading_box">Ribbed wool socks</h3>
                             <span>$30.00</span>
                         </div>
                     </div>
@@ -205,21 +205,21 @@ const Home = () => {
 
             </section>
 
-            <section className="hero-section" style={{ height:'fit-content' }}>
+            <section className="hero_section" style={{ height:'fit-content' }}>
 
                 <img
                     src="/public/images/hero.avif"
                     alt="Fashion Collection"
-                    className="hero-image"
+                    className="hero_image"
                 />
 
-                <div className="Btm_hero-content">
+                <div className="Btm_hero_content">
 
-                    <div className="hero-title">
+                    <div className="hero_title">
                         Our Story  
                     </div>
-                    <p>
-                        <span className="hero-subtitle">Veilux is about effortless sophistication.<br></br> We create the foundational pieces that<br></br> simplify dressing, so you can focus on<br></br> what matters.</span>      
+                    <p className="detail_box">
+                        <span className="hero_subtitle">Veilux is about effortless sophistication.<br></br> We create the foundational pieces that<br></br> simplify dressing, so you can focus on<br></br> what matters.</span>      
                     </p>
 
                 </div>
@@ -228,18 +228,18 @@ const Home = () => {
 
             {/* NEW ARRIVALS
 
-            <section className="new-arrivals-section">
+            <section className="new_arrivals_section">
 
-                <div className="section-heading">
+                <div className="section_heading">
 
-                    <p>JUST LANDED</p>
+                    <p className="detail_box">JUST LANDED</p>
 
-                    <h2>New Arrivals</h2>
+                    <h2 className="heading_box">New Arrivals</h2>
 
                 </div>
 
 
-                <div className="product-grid">
+                <div className="product_grid">
 
                     {products.map((product) => (
 
@@ -253,7 +253,7 @@ const Home = () => {
                 </div>
 
 
-                <div className="view-all-container">
+                <div className="view_all_container">
 
                     <a href="/new-arrivals">
                         VIEW ALL PRODUCTS
@@ -266,18 +266,18 @@ const Home = () => {
 
             {/* FEATURED COLLECTION */}
 
-            {/* <section className="featured-section">
+            {/* <section className="featured_section">
 
                 <img
                     src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1800"
                     alt="Featured Fashion Collection"
                 />
 
-                <div className="featured-content">
+                <div className="featured_content">
 
-                    <p>THE ART OF DRESSING</p>
+                    <p className="detail_box">THE ART OF DRESSING</p>
 
-                    <h2>
+                    <h2 className="heading_box">
                         ELEVATE
                         <br />
                         YOUR STYLE
@@ -294,17 +294,17 @@ const Home = () => {
 
             {/* BRAND SECTION */}
 
-            <section className="brand-section">
+            <section className="brand_section">
 
-                <p>OUR PHILOSOPHY</p>
+                <p className="detail_box">OUR PHILOSOPHY</p>
 
-                <h2>
+                <h2 className="heading_box">
                     DRESS LIKE YOU
                     <br />
                     MEAN BUSINESS.
                 </h2>
 
-                <p className="brand-description">
+                <p className="brand_description detail_box">
                     Discover timeless designs, modern silhouettes
                     and exceptional style for every occasion.
                 </p>

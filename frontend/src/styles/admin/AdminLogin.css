@@ -1,4 +1,4 @@
-.admin-login-page {
+.admin_login_page {
     min-height: 85vh;
     display: flex;
     justify-content: center;
@@ -7,49 +7,49 @@
     padding: 40px 20px;
 }
 
-.admin-login-container {
+.admin_login_container {
     width: 100%;
     max-width: 460px;
     background: #fff;
     padding: 50px 40px;
 }
 
-.admin-login-heading {
+.admin_login_heading {
     text-align: center;
     margin-bottom: 35px;
 }
 
-.admin-login-heading p {
+.admin_login_heading p {
     color: #581618;
     font-size: 13px;
     letter-spacing: 3px;
     margin-bottom: 12px;
 }
 
-.admin-login-heading h1 {
+.admin_login_heading h1 {
     font-family: Georgia, serif;
     font-size: 34px;
     color: #222;
     margin-bottom: 12px;
 }
 
-.admin-login-heading span {
+.admin_login_heading span {
     font-size: 14px;
     color: #777;
 }
 
-.admin-form-group {
+.admin_form_group {
     margin-bottom: 22px;
 }
 
-.admin-form-group label {
+.admin_form_group label {
     display: block;
     font-size: 14px;
     margin-bottom: 9px;
     color: #333;
 }
 
-.admin-form-group input {
+.admin_form_group input {
     width: 100%;
     padding: 13px;
     border: 1px solid #ddd;
@@ -58,19 +58,19 @@
     box-sizing: border-box;
 }
 
-.admin-form-group input:focus {
+.admin_form_group input:focus {
     border-color: #581618;
 }
 
-.admin-password-wrapper {
+.admin_password_wrapper {
     position: relative;
 }
 
-.admin-password-wrapper input {
+.admin_password_wrapper input {
     padding-right: 45px;
 }
 
-.admin-password-wrapper button {
+.admin_password_wrapper button {
     position: absolute;
     right: 12px;
     top: 50%;
@@ -81,7 +81,7 @@
     color: #555;
 }
 
-.admin-login-button {
+.admin_login_button {
     width: 100%;
     padding: 15px;
     background: #581618;
@@ -93,16 +93,16 @@
     margin-top: 10px;
 }
 
-.admin-login-button:hover {
+.admin_login_button:hover {
     background: #3f1012;
 }
 
-.admin-login-button:disabled {
+.admin_login_button:disabled {
     opacity: 0.7;
     cursor: not-allowed;
 }
 
-.admin-login-error {
+.admin_login_error {
     color: #c62828;
     font-size: 13px;
     margin-bottom: 12px;

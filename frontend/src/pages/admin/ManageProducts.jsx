@@ -76,21 +76,21 @@ const ManageProducts = () => {
 
     return (
 
-        <div className="manage-products-page">
+        <div className="manage_products_page manage_products_wrapper">
 
             {/* PAGE HEADER */}
 
-            <div className="manage-products-header">
+            <div className="manage_products_header">
 
                 <div>
-                    <p>INVENTORY</p>
-                    <h1>Manage Products</h1>
+                    <p className="detail_box">INVENTORY</p>
+                    <h1 className="heading_box">Manage Products</h1>
                     <span>View and manage your store products.</span>
                 </div>
 
                 <Link
                     to="/admin/products/add"
-                    className="add-product-button"
+                    className="add_product_button"
                 >
                     <Plus size={18} color="white" />
                     Add Product
@@ -101,40 +101,40 @@ const ManageProducts = () => {
 
             {/* PRODUCT COUNT */}
 
-            <div className="product-count-card">
+            <div className="product_count_card">
 
                 <span>Total Products</span>
 
-                <h2>{products.length}</h2>
+                <h2 className="heading_box">{products.length}</h2>
 
             </div>
 
 
             {/* PRODUCT TABLE */}
 
-            <div className="products-table-container">
+            <div className="products_table_container">
 
                 {loading ? (
 
-                    <p className="products-message">
+                    <p className="products_message detail_box">
                         Loading products...
                     </p>
 
                 ) : error ? (
 
-                    <p className="products-message error">
+                    <p className="products_message error detail_box">
                         {error}
                     </p>
 
                 ) : products.length === 0 ? (
 
-                    <p className="products-message">
+                    <p className="products_message detail_box">
                         No products found. Add your first product.
                     </p>
 
                 ) : (
 
-                    <table className="admin-products-table">
+                    <table className="admin_products_table">
 
                         <thead>
                             <tr>
@@ -164,11 +164,11 @@ const ManageProducts = () => {
                                                     : "/placeholder.png"
                                             }
                                             alt={product.name}
-                                            className="admin-product-image"
+                                            className="admin_product_image"
                                         />
                                     </td>
 
-                                    <td className="admin-product-name">
+                                    <td className="admin_product_name">
                                         {product.name}
                                     </td>
 
@@ -184,11 +184,11 @@ const ManageProducts = () => {
 
                                     <td>
 
-                                        <div className="product-action-buttons">
+                                        <div className="product_action_buttons">
 
                                             <Link
                                                 to={`/admin/products/edit/${product.id}`}
-                                                className="edit-product-button"
+                                                className="edit_product_button"
                                                 title="Edit Product"
                                             >
                                                 <Pencil size={17} />
@@ -196,7 +196,7 @@ const ManageProducts = () => {
 
                                             <button
                                                 onClick={() => handleDelete(product.id)}
-                                                className="delete-product-button"
+                                                className="delete_product_button"
                                                 title="Delete Product"
                                             >
                                                 <Trash2 size={17} />

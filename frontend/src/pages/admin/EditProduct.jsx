@@ -333,31 +333,31 @@ const EditProduct = () => {
     };
 
     if (loading) {
-        return <p>Loading product details...</p>;
+        return <p className="detail_box">Loading product details...</p>;
     }
 
     return (
 
-        <div className="edit-product-page">
+        <div className="edit_product_page edit_product_wrapper">
 
-            <div className="edit-product-heading">
+            <div className="edit_product_heading">
 
-                <p>PRODUCT MANAGEMENT</p>
+                <p className="detail_box">PRODUCT MANAGEMENT</p>
 
-                <h1>Edit Product</h1>
+                <h1 className="heading_box">Edit Product</h1>
 
                 <span>Update your product information.</span>
 
             </div>
 
             <form
-                className="edit-product-form"
+                className="edit_product_form"
                 onSubmit={handleSubmit}
             >
 
                 {/* PRODUCT NAME */}
 
-                <div className="edit-form-group full-width">
+                <div className="edit_form_group full_width">
 
                     <label>Product Name</label>
 
@@ -373,7 +373,7 @@ const EditProduct = () => {
 
                 {/* DESCRIPTION */}
 
-                <div className="edit-form-group full-width">
+                <div className="edit_form_group full_width">
 
                     <label>Description</label>
 
@@ -388,7 +388,7 @@ const EditProduct = () => {
 
                 {/* PRICE */}
 
-                <div className="edit-form-group">
+                <div className="edit_form_group">
 
                     <label>Price</label>
 
@@ -406,7 +406,7 @@ const EditProduct = () => {
 
                 {/* GENDER */}
 
-                <div className="edit-form-group">
+                <div className="edit_form_group">
 
                     <label>Gender</label>
 
@@ -423,7 +423,7 @@ const EditProduct = () => {
 
                 {/* CATEGORY */}
 
-                <div className="edit-form-group">
+                <div className="edit_form_group">
 
                     <label>Category</label>
 
@@ -439,7 +439,7 @@ const EditProduct = () => {
 
                 {/* SUBCATEGORY */}
 
-                <div className="edit-form-group">
+                <div className="edit_form_group">
 
                     <label>Subcategory</label>
 
@@ -455,7 +455,7 @@ const EditProduct = () => {
 
                 {/* COLOR */}
 
-                <div className="edit-form-group">
+                <div className="edit_form_group">
 
                     <label>Color</label>
 
@@ -472,18 +472,18 @@ const EditProduct = () => {
 
                 {getAvailableSizes().length > 0 && (
 
-                    <div className="edit-form-group full-width">
+                    <div className="edit_form_group full_width">
 
                         <label>Available Sizes</label>
 
-                        <div className="admin-size-options">
+                        <div className="admin_size_options">
 
                             {getAvailableSizes().map(size => (
 
                                 <button
                                     type="button"
                                     key={size}
-                                    className={`admin-size-button ${
+                                    className={`admin_size_button ${
                                         formData.size.includes(size)
                                             ? "selected"
                                             : ""
@@ -507,7 +507,7 @@ const EditProduct = () => {
 
                 {/* FIT */}
 
-                <div className="edit-form-group">
+                <div className="edit_form_group">
 
                     <label>Fit</label>
 
@@ -522,7 +522,7 @@ const EditProduct = () => {
 
                 {/* STOCK */}
 
-                <div className="edit-form-group">
+                <div className="edit_form_group">
 
                     <label>Stock</label>
 
@@ -538,7 +538,7 @@ const EditProduct = () => {
 
                 {/* EXISTING IMAGES */}
 
-                <div className="edit-form-group full-width">
+                <div className="edit_form_group full_width">
 
                     <label>Existing Product Images</label>
 
@@ -547,12 +547,12 @@ const EditProduct = () => {
                         Use the trash icon to delete.
                     </small>
 
-                    <div className="admin-image-grid">
+                    <div className="admin_image_grid">
 
                         {currentImages.map((image, index) => (
 
                             <div
-                                className="admin-image-item"
+                                className="admin_image_item"
                                 key={`${image}-${index}`}
                                 draggable
                                 onDragStart={() => handleCurrentDragStart(index)}
@@ -565,13 +565,13 @@ const EditProduct = () => {
                                     alt={`Product ${index + 1}`}
                                 />
 
-                                <span className="admin-image-number">
+                                <span className="admin_image_number">
                                     {index + 1}
                                 </span>
 
                                 <button
                                     type="button"
-                                    className="delete-image-button"
+                                    className="delete_image_button"
                                     onClick={() => removeCurrentImage(index)}
                                     title="Delete image"
                                 >
@@ -588,7 +588,7 @@ const EditProduct = () => {
 
                 {/* NEW IMAGES */}
 
-                <div className="edit-form-group full-width">
+                <div className="edit_form_group full_width">
 
                     <label>Replace Product Images (Optional)</label>
 
@@ -605,12 +605,12 @@ const EditProduct = () => {
 
                     {newImages.length > 0 && (
 
-                        <div className="admin-image-grid">
+                        <div className="admin_image_grid">
 
                             {newImages.map((image, index) => (
 
                                 <div
-                                    className="admin-image-item"
+                                    className="admin_image_item"
                                     key={`${image.name}-${index}`}
                                     draggable
                                     onDragStart={() => handleNewDragStart(index)}
@@ -623,13 +623,13 @@ const EditProduct = () => {
                                         alt={`New product ${index + 1}`}
                                     />
 
-                                    <span className="admin-image-number">
+                                    <span className="admin_image_number">
                                         {index + 1}
                                     </span>
 
                                     <button
                                         type="button"
-                                        className="delete-image-button"
+                                        className="delete_image_button"
                                         onClick={() => removeNewImage(index)}
                                         title="Delete image"
                                     >
@@ -648,9 +648,9 @@ const EditProduct = () => {
 
                 {/* NEW ARRIVAL */}
 
-                <div className="edit-form-group full-width">
+                <div className="edit_form_group full_width">
 
-                    <label className="edit-new-arrival-label">
+                    <label className="edit_new_arrival_label">
 
                         <input
                             type="checkbox"
@@ -668,18 +668,18 @@ const EditProduct = () => {
                 {/* ERROR */}
 
                 {error && (
-                    <p className="edit-product-error full-width">
+                    <p className="edit_product_error full_width detail_box">
                         {error}
                     </p>
                 )}
 
                 {/* BUTTONS */}
 
-                <div className="edit-product-actions full-width">
+                <div className="edit_product_actions full_width">
 
                     <button
                         type="button"
-                        className="cancel-edit-button"
+                        className="cancel_edit_button"
                         onClick={() => navigate("/admin/products")}
                     >
                         CANCEL
@@ -687,7 +687,7 @@ const EditProduct = () => {
 
                     <button
                         type="submit"
-                        className="save-edit-button"
+                        className="save_edit_button"
                         disabled={saving}
                     >
                         {saving ? "UPDATING..." : "UPDATE PRODUCT"}

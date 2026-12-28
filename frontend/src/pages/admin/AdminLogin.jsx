@@ -73,15 +73,15 @@ const AdminLogin = () => {
 
     return (
 
-        <div className="admin-login-page">
+        <div className="admin_login_page admin_login_wrapper">
 
-            <div className="admin-login-container">
+            <div className="admin_login_container">
 
-                <div className="admin-login-heading">
+                <div className="admin_login_heading">
 
-                    <p>ADMINISTRATION</p>
+                    <p className="detail_box">ADMINISTRATION</p>
 
-                    <h1>Admin Sign In</h1>
+                    <h1 className="heading_box">Admin Sign In</h1>
 
                     <span>
                         Sign in to manage your fashion store.
@@ -91,7 +91,7 @@ const AdminLogin = () => {
 
                 <form onSubmit={handleSubmit}>
 
-                    <div className="admin-form-group">
+                    <div className="admin_form_group">
 
                         <label>Email Address</label>
 
@@ -106,11 +106,11 @@ const AdminLogin = () => {
 
                     </div>
 
-                    <div className="admin-form-group">
+                    <div className="admin_form_group">
 
                         <label>Password</label>
 
-                        <div className="admin-password-wrapper">
+                        <div className="admin_password_wrapper">
 
                             <input
                                 type={showPassword ? "text" : "password"}
@@ -133,14 +133,14 @@ const AdminLogin = () => {
                     </div>
 
                     {error && (
-                        <p className="admin-login-error">
+                        <p className="admin_login_error detail_box">
                             {error}
                         </p>
                     )}
 
                     <button
                         type="submit"
-                        className="admin-login-button"
+                        className="admin_login_button"
                         disabled={loading}
                     >
                         {loading ? "SIGNING IN..." : "SIGN IN"}

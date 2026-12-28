@@ -1,6 +1,6 @@
 /* REGISTER PAGE */
 
-.register-page {
+.register_page {
     min-height: 75vh;
 
     background-color: #f5f4ef;
@@ -15,7 +15,7 @@
 
 /* CONTAINER */
 
-.register-container {
+.register_container {
     width: 100%;
     max-width: 520px;
 
@@ -29,12 +29,12 @@
 
 /* HEADING */
 
-.register-heading {
+.register_heading {
     text-align: center;
     margin-bottom: 30px;
 }
 
-.register-subtitle {
+.register_subtitle {
     font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     letter-spacing: 3px;
@@ -42,7 +42,7 @@
     margin-bottom: 12px;
 }
 
-.register-heading h1 {
+.register_heading h1 {
     font-family: 'Playfair Display', serif;
     font-size: 36px;
     font-weight: 500;
@@ -50,7 +50,7 @@
     margin-bottom: 12px;
 }
 
-.register-heading > p:last-child {
+.register_heading > p:last-child {
     font-family: 'DM Sans', sans-serif;
     font-size: 12px;
     line-height: 1.7;
@@ -60,7 +60,7 @@
 
 /* NAME FIELDS */
 
-.name-fields {
+.name_fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
@@ -69,11 +69,11 @@
 
 /* FORM */
 
-.register-form .form-group {
+.register_form .form_group {
     margin-bottom: 19px;
 }
 
-.register-form .form-group label {
+.register_form .form_group label {
     display: block;
     font-family: 'DM Sans', sans-serif;
     font-size: 12px;
@@ -82,7 +82,7 @@
     margin-bottom: 8px;
 }
 
-.register-form .form-group input {
+.register_form .form_group input {
     width: 100%;
     height: 46px;
 
@@ -99,26 +99,26 @@
     color: #581618;
 }
 
-.register-form .form-group input:focus {
+.register_form .form_group input:focus {
     border-color: #581618;
 }
 
-.register-form .form-group input::placeholder {
+.register_form .form_group input::placeholder {
     color: #aaa;
 }
 
 
 /* PASSWORD */
 
-.password-wrapper {
+.password_wrapper {
     position: relative;
 }
 
-.password-wrapper input {
+.password_wrapper input {
     padding-right: 45px !important;
 }
 
-.password-toggle {
+.password_toggle {
     position: absolute;
     right: 13px;
     top: 50%;
@@ -133,7 +133,7 @@
     align-items: center;
 }
 
-.password-toggle svg {
+.password_toggle svg {
     width: 18px;
     height: 18px;
 }
@@ -141,7 +141,7 @@
 
 /* TERMS */
 
-.terms-checkbox {
+.terms_checkbox {
     display: flex;
     align-items: flex-start;
     gap: 9px;
@@ -153,19 +153,19 @@
     color: #581618;
 }
 
-.terms-checkbox input {
+.terms_checkbox input {
     margin-top: 3px;
     accent-color: #581618;
 }
 
-.terms-checkbox label {
+.terms_checkbox label {
     line-height: 1.5;
 }
 
 
 /* BUTTON */
 
-.register-button {
+.register_button {
     width: 100%;
     height: 48px;
 
@@ -182,7 +182,7 @@
     transition: all 0.3s ease;
 }
 
-.register-button:hover {
+.register_button:hover {
     background-color: #f5f4ef;
     color: #581618;
 }
@@ -190,20 +190,20 @@
 
 /* FOOTER */
 
-.register-footer {
+.register_footer {
     text-align: center;
     margin-top: 25px;
 
     font-family: 'DM Sans', sans-serif;
 }
 
-.register-footer p {
+.register_footer p {
     font-size: 12px;
     color: #777;
     margin-bottom: 10px;
 }
 
-.register-footer a {
+.register_footer a {
     color: #581618;
     font-size: 11px;
     font-weight: 700;
@@ -216,15 +216,15 @@
 
 @media (max-width: 576px) {
 
-    .register-container {
+    .register_container {
         padding: 35px 22px;
     }
 
-    .register-heading h1 {
+    .register_heading h1 {
         font-size: 30px;
     }
 
-    .name-fields {
+    .name_fields {
         grid-template-columns: 1fr;
         gap: 0;
     }

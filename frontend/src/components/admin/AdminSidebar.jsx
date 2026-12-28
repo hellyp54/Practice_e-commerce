@@ -24,14 +24,14 @@ const AdminSidebar = () => {
 
     return (
 
-        <aside className="admin-sidebar">
+        <aside className="admin_sidebar">
 
-            <div className="admin-sidebar-logo">
-                <h2>FASHION STORE</h2>
+            <div className="admin_sidebar_logo">
+                <h2 className="heading_box">FASHION STORE</h2>
                 <span>ADMIN PANEL</span>
             </div>
 
-            <nav className="admin-sidebar-menu">
+            <nav className="admin_sidebar_menu">
 
                 <NavLink to="/admin/dashboard">
                     <LayoutDashboard size={19} />
@@ -56,7 +56,7 @@ const AdminSidebar = () => {
             </nav>
 
             <button
-                className="admin-logout-button"
+                className="admin_logout_button"
                 onClick={handleLogout}
             >
                 <LogOut size={19} />

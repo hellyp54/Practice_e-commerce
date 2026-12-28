@@ -167,19 +167,19 @@ const MegaMenu = ({ activeMenu }) => {
 
     return (
 
-        <div className="mega-menu">
+        <div className="mega_menu mega_menu_wrapper">
 
-            <div className="mega-menu-content">
+            <div className="mega_menu_content">
 
                 <Link
                     to={menu.path}
-                    className="mega-menu-heading"
+                    className="mega_menu_heading"
                 >
                     {menu.title}
                 </Link>
 
 
-                <div className="mega-menu-columns">
+                <div className="mega_menu_columns">
 
                     {menu.columns.map((column, index) => {
 
@@ -189,13 +189,13 @@ const MegaMenu = ({ activeMenu }) => {
 
                         return (
 
-                            <div className="mega-menu-column" key={index}>
+                            <div className="mega_menu_column" key={index}>
 
                                 <Link
                                     to={categoryPath}
-                                    className="mega-menu-category-heading"
+                                    className="mega_menu_category_heading"
                                 >
-                                    <h4>{column.heading}</h4>
+                                    <h4 className="heading_box">{column.heading}</h4>
                                 </Link>
 
 

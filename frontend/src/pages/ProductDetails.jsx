@@ -179,11 +179,11 @@ function ProductDetails() {
     };
 
     if (loading) {
-        return <p className="product-loading">Loading product...</p>;
+        return <p className="product_loading detail_box">Loading product...</p>;
     }
 
     if (error || !product) {
-        return <p className="product-error">{error || "Product not found."}</p>;
+        return <p className="product_error detail_box">{error || "Product not found."}</p>;
     }
 
 
@@ -194,19 +194,19 @@ function ProductDetails() {
 
     return (
 
-        <div className="product-details-page">
+        <div className="product_details_page product_details_wrapper">
 
             {/* PRODUCT IMAGE GALLERY */}
 
-            <div className="product-gallery">
+            <div className="product_gallery">
 
-                <div className="product-thumbnail-list">
+                <div className="product_thumbnail_list">
 
                     {images.map((image, index) => (
 
                         <button
                             key={index}
-                            className={`product-thumbnail ${
+                            className={`product_thumbnail ${
                                 selectedImage === image ? "active" : ""
                             }`}
                             onClick={() => setSelectedImage(image)}
@@ -224,7 +224,7 @@ function ProductDetails() {
                 </div>
 
 
-                <div className="product-details-image">
+                <div className="product_details_image">
 
                     <img
                         src={`http://localhost:5000${selectedImage}`}
@@ -238,21 +238,21 @@ function ProductDetails() {
 
             {/* PRODUCT INFORMATION */}
 
-            <div className="product-details-info">
+            <div className="product_details_info">
 
-                {/* <p className="product-details-category">
+                {/* <p className="product_details_category detail_box">
                     {product.gender} / {product.category} / {product.subcategory}
                 </p> */}
 
-                <h1>{product.name}</h1>
+                <h1 className="heading_box">{product.name}</h1>
 
-                <h2>
+                <h2 className="heading_box">
                     ${Number(product.price).toLocaleString("en-IN")}
                 </h2>
 
 
                 <button
-                    className={`wishlist-button ${
+                    className={`wishlist_button ${
                         isWishlisted ? "wishlisted" : ""
                     }`}
                     onClick={handleWishlist}
@@ -268,20 +268,20 @@ function ProductDetails() {
                 </button>
 
 
-                <p className="product-details-description">
+                <p className="product_details_description detail_box">
                     {product.description || "No description available."}
                 </p>
 
 
                 {product.color && (
-                    <div className="product-details-option">
+                    <div className="product_details_option">
                         <strong>Color:</strong> {product.color}
                     </div>
                 )}
 
 
                 {product.fit && (
-                    <div className="product-details-option">
+                    <div className="product_details_option">
                         <strong>Fit:</strong> {product.fit}
                     </div>
                 )}
@@ -289,11 +289,11 @@ function ProductDetails() {
 
                 {product.size && (
 
-                    <div className="product-details-option">
+                    <div className="product_details_option">
 
                         <strong>Select Size:</strong>
 
-                        <div className="product-size-list">
+                        <div className="product_size_list">
 
                             {(Array.isArray(product.size)
                                 ? product.size
@@ -318,12 +318,12 @@ function ProductDetails() {
                 )}
 
 
-                <p className="product-stock">
+                <p className="product_stock detail_box">
                     {product.stock > 0 ? "In Stock" : "Out of Stock"}
                 </p>
 
                 {product.stock > 0 && (
-                    <div className="product-quantity">
+                    <div className="product_quantity">
                         <strong>Quantity:</strong>
 
                         <button
@@ -350,7 +350,7 @@ function ProductDetails() {
 
 
                 <button
-                    className="add-to-bag-button"
+                    className="add_to_bag_button"
                     disabled={product.stock <= 0 || addingToCart}
                     onClick={handleAddToCart}
                 >
