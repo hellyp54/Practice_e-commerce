@@ -6,18 +6,18 @@ const Footer = () => {
   return (
     <footer className="footer">
 
-      <div className="footer-container">
+      <div className="footer_container">
 
         {/* Newsletter Section */}
-        <div className="footer-newsletter">
-          <h3>Join the List</h3>
+        <div className="footer_newsletter">
+          <h3 className="heading_box">Join the List</h3>
 
-          <p>
+          <p className="detail_box">
             Early access, private sales, and the latest from our
             studio, straight to your inbox.
           </p>
 
-          <form className="newsletter-form">
+          <form className="newsletter_form">
             <label>Email address *</label>
 
             <input
@@ -26,7 +26,7 @@ const Footer = () => {
               required
             />
 
-            <div className="newsletter-checkbox">
+            <div className="newsletter_checkbox">
               <input type="checkbox" id="marketing" />
               <label htmlFor="marketing">
                 Yes, I agree to receive marketing emails. *
@@ -38,8 +38,8 @@ const Footer = () => {
         </div>
 
         {/* Shop Links */}
-        <div className="footer-column">
-          <h3>Shop</h3>
+        <div className="footer_column">
+          <h3 className="heading_box">Shop</h3>
           <a href="/products">All Products</a>
           <a href="/women">Women</a>
           <a href="/men">Men</a>
@@ -47,16 +47,16 @@ const Footer = () => {
         </div>
 
         {/* Help Links */}
-        <div className="footer-column">
-          <h3>Help</h3>
+        <div className="footer_column">
+          <h3 className="heading_box">Help</h3>
           <a href="/contact">Contact Us</a>
           <a href="/shipping">Shipping & Returns</a>
           <a href="/faq">FAQ</a>
         </div>
 
         {/* Legal Links */}
-        <div className="footer-column">
-          <h3>Legal</h3>
+        <div className="footer_column">
+          <h3 className="heading_box">Legal</h3>
           <a href="/terms">Terms & Conditions</a>
           <a href="/privacy">Privacy Policy</a>
           <a href="/refund">Refund Policy</a>

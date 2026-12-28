@@ -39,13 +39,13 @@ const AdminDashboard = () => {
 
     return (
 
-        <div className="admin-dashboard">
+        <div className="admin_dashboard dashboard_wrapper">
 
-            <div className="admin-dashboard-heading">
+            <div className="admin_dashboard_heading">
 
-                <p>OVERVIEW</p>
+                <p className="detail_box">OVERVIEW</p>
 
-                <h1>Dashboard</h1>
+                <h1 className="heading_box">Dashboard</h1>
 
                 <span>
                     Welcome to your fashion store administration panel.
@@ -53,23 +53,23 @@ const AdminDashboard = () => {
 
             </div>
 
-            <div className="admin-dashboard-cards">
+            <div className="admin_dashboard_cards">
 
-                <div className="admin-stat-card">
+                <div className="admin_stat_card">
 
-                    <h3>Total Products</h3>
+                    <h3 className="heading_box">Total Products</h3>
 
-                    <p>
+                    <p className="detail_box">
                         {loading ? "Loading..." : totalProducts}
                     </p>
 
                 </div>
 
-                <div className="admin-stat-card">
+                <div className="admin_stat_card">
 
-                    <h3>Store Management</h3>
+                    <h3 className="heading_box">Store Management</h3>
 
-                    <p>Active</p>
+                    <p className="detail_box">Active</p>
 
                 </div>
 

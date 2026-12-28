@@ -6,21 +6,19 @@
 
 .header {
     width: 100%;
-    /* position: fixed; */
-    top: 0;
-    left: 0;
+    position: relative;
     z-index: 1000;
     background: transparent;
 }
 
-.navbar-wishlist {
+.navbar_wishlist {
     position: relative !important;
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
 }
 
-.wishlist-count {
+.wishlist_count {
     position: absolute;
     top: -8px;
     right: -10px;
@@ -43,7 +41,7 @@
 }
 /* Announcement Bar */
 
-.announcement-bar {
+.announcement_bar {
     background: #581618;
     color: #fff;
     text-align: center;
@@ -56,7 +54,7 @@
 
 /* Navbar */
 
-.navbar-container {
+.navbar_container {
     height: 85px;
     padding: 0 55px;
     display: flex;
@@ -72,14 +70,14 @@
 
 /* Navigation Links */
 
-.nav-links {
+.nav_links {
     display: flex;
     align-items: center;
     gap: 35px;
     height: 100%;
 }
 
-.nav-item {
+.nav_item {
     height: 100%;
     display: flex;
     align-items: center;
@@ -87,7 +85,7 @@
     
 }
 
-.nav-item a {
+.nav_item a {
     text-decoration: none;
     color: #581618;
     font-size: 18px;
@@ -96,19 +94,19 @@
     transition: 0.3s;
 }
 
-.nav-item a:hover {
+.nav_item a:hover {
     text-decoration: underline;
 }
 
 /* Icons */
 
-.navbar-icons {
+.navbar_icons {
     display: flex;
     align-items: center;
     gap: 22px;
 }
 
-.navbar-icons button {
+.navbar_icons button {
     background: none;
     border: none;
     cursor: pointer;
@@ -117,7 +115,7 @@
     align-items: center;
 }
 
-.navbar-icons svg {
+.navbar_icons svg {
     width: 19px;
     height: 19px;
     stroke-width: 1.5;
@@ -126,7 +124,7 @@
 
 /* Mobile Menu */
 
-.mobile-menu-btn {
+.mobile_menu_btn {
     display: none;
     background: none;
     border: none;
@@ -135,11 +133,11 @@
 
 /* CART COUNT */
 
-.navbar-cart {
+.navbar_cart {
     position: relative;
 }
 
-.cart-count {
+.cart_count {
     position: absolute;
     top: -9px;
     right: -10px;
@@ -154,31 +152,168 @@
     justify-content: center;
 }
 
+/* NAVBAR ICON BUTTONS */
+
+.navbar_icon_button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #111;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ACCOUNT DROPDOWN */
+
+.navbar_account_wrapper {
+    position: relative;
+}
+
+.navbar_account_dropdown {
+    position: absolute;
+    top: 35px;
+    right: -30px;
+    width: 230px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    padding: 22px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar_account_dropdown h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar_account_dropdown a,
+.navbar_account_dropdown button {
+    text-decoration: none;
+    color: #333;
+    font-size: 12px;
+    padding: 11px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+}
+
+.navbar_account_dropdown a:hover,
+.navbar_account_dropdown button:hover {
+    color: #581618;
+}
+
+/* SEARCH PANEL */
+
+.navbar_search_wrapper {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 25px 55px 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    z-index: 1500;
+}
+
+.navbar_search_box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid #aaa;
+    padding: 12px 0;
+}
+
+.navbar_search_box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 17px;
+    padding: 10px 0;
+    background: transparent;
+}
+
+.navbar_search_box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.navbar_search_results {
+    max-height: 350px;
+    overflow-y: auto;
+    margin-top: 15px;
+}
+
+.navbar_search_results > p {
+    font-size: 14px;
+    color: #777;
+    padding: 15px 0;
+}
+
+.navbar_search_product_box {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.navbar_search_product_box img {
+    width: 55px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.navbar_search_product_box h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.navbar_search_product_box p {
+    font-size: 13px;
+    color: #581618;
+}
+
+
 /* Responsive */
 
 @media (max-width: 768px) {
 
-    .navbar-container {
+    .navbar_container {
         height: 70px;
         padding: 0 18px;
         background: transparent;
     }
 
-    .mobile-menu-btn {
+    .mobile_menu_btn {
         display: block;
     }
 
-    .navbar-logo {
+    .navbar_logo {
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
     }
 
-    .navbar-logo a {
+    .navbar_logo a {
         font-size: 28px;
     }
 
-    .nav-links {
+    .nav_links {
         display: none;
         position: absolute;
         top: 70px;
@@ -192,24 +327,24 @@
         padding: 15px 20px;
     }
 
-    .nav-links.show {
+    .nav_links.show {
         display: flex;
     }
 
-    .nav-item {
+    .nav_item {
         height: 50px;
     }
 
-    .navbar-icons {
+    .navbar_icons {
         gap: 12px;
     }
 
-    .navbar-icons button:nth-child(2),
-    .navbar-icons button:nth-child(3) {
+    .navbar_icons button:nth-child(2),
+    .navbar_icons button:nth-child(3) {
         display: none;
     }
 
-    .navbar-icons svg {
+    .navbar_icons svg {
         width: 18px;
     }
 

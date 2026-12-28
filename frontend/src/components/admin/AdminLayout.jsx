@@ -9,11 +9,11 @@ const AdminLayout = () => {
 
     return (
 
-        <div className="admin-layout">
+        <div className="admin_layout admin_wrapper">
 
             <AdminSidebar />
 
-            <main className="admin-main-content">
+            <main className="admin_main_content">
                 <Outlet />
             </main>
 

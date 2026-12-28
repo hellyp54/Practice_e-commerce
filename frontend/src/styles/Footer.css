@@ -6,7 +6,7 @@
   font-family: Georgia, "Times New Roman", serif;
 }
 
-.footer-container {
+.footer_container {
   max-width: 1450px;
   margin: 0 auto;
 
@@ -17,15 +17,15 @@
 
 /* Newsletter */
 
-.footer-newsletter h3,
-.footer-column h3 {
+.footer_newsletter h3,
+.footer_column h3 {
   font-size: 20px;
   font-weight: 400;
   font-style: italic;
   margin-bottom: 25px;
 }
 
-.footer-newsletter p {
+.footer_newsletter p {
   max-width: 330px;
   font-size: 18px;
   line-height: 1.7;
@@ -33,17 +33,17 @@
   color: #581618;
 }
 
-.newsletter-form {
+.newsletter_form {
   max-width: 340px;
 }
 
-.newsletter-form > label {
+.newsletter_form > label {
   display: block;
   font-size: 19px;
   margin-bottom: 12px;
 }
 
-.newsletter-form > input {
+.newsletter_form > input {
   width: 100%;
   border: none;
   border-bottom: 1px solid #581618;
@@ -54,28 +54,28 @@
   font-family: inherit;
 }
 
-.newsletter-form > input::placeholder {
+.newsletter_form > input::placeholder {
   color: #888;
 }
 
-.newsletter-checkbox {
+.newsletter_checkbox {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   margin: 20px 0;
 }
 
-.newsletter-checkbox input {
+.newsletter_checkbox input {
   margin-top: 3px;
   accent-color: #581618;
 }
 
-.newsletter-checkbox label {
+.newsletter_checkbox label {
   font-size: 18px;
   line-height: 1.5;
 }
 
-.newsletter-form button {
+.newsletter_form button {
   padding: 10px 25px;
   background: transparent;
   border: 1px solid #581618;
@@ -86,25 +86,25 @@
   transition: all 0.3s ease;
 }
 
-.newsletter-form button:hover {
+.newsletter_form button:hover {
   background-color: #581618;
   color: white;
 }
 
 /* Footer Columns */
 
-.footer-column {
+.footer_column {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.footer-column h3 {
+.footer_column h3 {
   margin-bottom: 0;
   font-size: 20px;
 }
 
-.footer-column a {
+.footer_column a {
   text-decoration: none;
   color: #581618;
   font-family: Arial, sans-serif;
@@ -112,7 +112,7 @@
   transition: color 0.3s ease;
 }
 
-.footer-column a:hover {
+.footer_column a:hover {
   color: #581618;
   text-decoration: underline;
 }
@@ -120,12 +120,12 @@
 /* Responsive */
 
 @media (max-width: 900px) {
-  .footer-container {
+  .footer_container {
     grid-template-columns: 1.5fr 1fr 1fr;
     gap: 45px;
   }
 
-  .footer-newsletter {
+  .footer_newsletter {
     grid-column: 1 / -1;
     margin-bottom: 20px;
   }
@@ -136,16 +136,16 @@
     padding: 45px 20px 60px;
   }
 
-  .footer-container {
+  .footer_container {
     grid-template-columns: 1fr 1fr;
     gap: 40px 25px;
   }
 
-  .footer-newsletter {
+  .footer_newsletter {
     grid-column: 1 / -1;
   }
 
-  .footer-column a {
+  .footer_column a {
     font-size: 19px;
   }
 }

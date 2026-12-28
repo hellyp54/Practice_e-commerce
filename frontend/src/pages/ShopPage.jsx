@@ -122,9 +122,9 @@ function ShopPage() {
 
     return (
 
-        <div className="shop-page">
+        <div className="shop_page shop_wrapper">
 
-            <div className="shop-breadcrumb">
+            <div className="shop_breadcrumb">
 
                 {subcategory && (
                     <>
@@ -135,9 +135,9 @@ function ShopPage() {
 
             </div>
 
-            <div className="shop-page-header">
+            <div className="shop_page_header">
 
-                <h1>
+                <h1 className="heading_box">
                     {subcategory || category}
                 </h1>
 
@@ -145,22 +145,22 @@ function ShopPage() {
 
             {/* PRODUCTS AND SIDEBAR */}
 
-            <div className="shop-layout">
+            <div className="shop_layout">
 
                 <CategorySidebar
                     filters={filters}
                     onFilterChange={handleFilterChange}
                 />
 
-                <div className="shop-products">
+                <div className="shop_products">
 
                     {loading ? (
 
-                        <p>Loading products...</p>
+                        <p className="detail_box">Loading products...</p>
 
                     ) : products.length > 0 ? (
 
-                        <div className="shop-products-grid">
+                        <div className="shop_products_grid">
 
                             {products.map(product => (
 
@@ -175,7 +175,7 @@ function ShopPage() {
 
                     ) : (
 
-                        <p>No products found.</p>
+                        <p className="detail_box">No products found.</p>
 
                     )}
 

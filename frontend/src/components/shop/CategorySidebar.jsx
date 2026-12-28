@@ -166,30 +166,30 @@ function CategorySidebar({ filters, onFilterChange }) {
     };
 
     if (loading) {
-        return <aside className="shop-sidebar">Loading categories...</aside>;
+        return <aside className="shop_sidebar">Loading categories...</aside>;
     }
 
     return (
 
-        <aside className="shop-sidebar">
+        <aside className="shop_sidebar">
 
             {/* CATEGORIES */}
 
-            <div className="sidebar-section">
+            <div className="sidebar_section">
 
-                <h3>CATEGORIES</h3>
+                <h3 className="heading_box">CATEGORIES</h3>
 
                 {categories.map(item => (
 
-                    <div className="sidebar-category" key={item.id}>
+                    <div className="sidebar_category" key={item.id}>
 
-                        <div className="sidebar-category-heading">
+                        <div className="sidebar_category_heading">
 
                             <Link
                                 to={`/${gender}/${item.slug}`}
                                 className={
                                     category === item.slug
-                                        ? "active-category"
+                                        ? "active_category"
                                         : ""
                                 }
                             >
@@ -213,7 +213,7 @@ function CategorySidebar({ filters, onFilterChange }) {
 
                         {openCategory === item.slug && (
 
-                            <div className="sidebar-subcategories">
+                            <div className="sidebar_subcategories">
 
                                 {subcategories.map(sub => (
 
@@ -222,7 +222,7 @@ function CategorySidebar({ filters, onFilterChange }) {
                                         to={`/${gender}/${item.slug}/${sub.slug}`}
                                         className={
                                             subcategory === sub.slug
-                                                ? "active-subcategory"
+                                                ? "active_subcategory"
                                                 : ""
                                         }
                                     >
@@ -232,7 +232,7 @@ function CategorySidebar({ filters, onFilterChange }) {
                                 ))}
 
                                 {subcategories.length === 0 && (
-                                    <span className="no-subcategories">
+                                    <span className="no_subcategories">
                                         No subcategories found
                                     </span>
                                 )}
@@ -251,21 +251,21 @@ function CategorySidebar({ filters, onFilterChange }) {
 
             {/* PRICE FILTER */}
 
-            <div className="sidebar-section price-filter">
+            <div className="sidebar_section price_filter">
 
-                <h3>PRICE</h3>
+                <h3 className="heading_box">PRICE</h3>
 
-                <div className="price-values">
+                <div className="price_values">
                     <span>${filters.minPrice}</span>
                     <span>${filters.maxPrice}</span>
                 </div>
 
-                <div className="price-slider-container">
+                <div className="price_slider_container">
 
-                    <div className="price-slider-track"></div>
+                    <div className="price_slider_track"></div>
 
                     <div
-                        className="price-slider-range"
+                        className="price_slider_range"
                         style={{
                             left: `${((filters.minPrice - 1) / 199) * 100}%`,
                             right: `${100 - ((filters.maxPrice - 1) / 199) * 100}%`
@@ -288,7 +288,7 @@ function CategorySidebar({ filters, onFilterChange }) {
                                 minPrice: Math.max(1, value)
                             });
                         }}
-                        className="price-slider min-slider"
+                        className="price_slider min_slider"
                     />
 
                     <input
@@ -307,12 +307,12 @@ function CategorySidebar({ filters, onFilterChange }) {
                                 maxPrice: Math.min(200, value)
                             });
                         }}
-                        className="price-slider max-slider"
+                        className="price_slider max_slider"
                     />
 
                 </div>
 
-                <div className="price-slider-labels">
+                <div className="price_slider_labels">
                     <span>$1</span>
                     <span>$200</span>
                 </div>
@@ -323,11 +323,11 @@ function CategorySidebar({ filters, onFilterChange }) {
 
             {sizeOptions.length > 0 && (
 
-                <div className="sidebar-section">
+                <div className="sidebar_section">
 
-                <h3>SIZE</h3>
+                <h3 className="heading_box">SIZE</h3>
 
-                <div className="filter-options">
+                <div className="filter_options">
 
                     {(category === "clothing"
                         ? ["XS", "S", "M", "L", "XL", "XXL"]
@@ -360,13 +360,13 @@ function CategorySidebar({ filters, onFilterChange }) {
 
             {/* COLOR FILTER */}
 
-            <div className="sidebar-section">
+            <div className="sidebar_section">
 
-                <h3>COLOR</h3>
+                <h3 className="heading_box">COLOR</h3>
 
                 {availableColors.map(color => (
 
-                    <label className="filter-checkbox" key={color}>
+                    <label className="filter_checkbox" key={color}>
 
                         <input
                             type="checkbox"
@@ -384,13 +384,13 @@ function CategorySidebar({ filters, onFilterChange }) {
 
             {/* FIT FILTER */}
 
-            <div className="sidebar-section">
+            <div className="sidebar_section">
 
-                <h3>FIT</h3>
+                <h3 className="heading_box">FIT</h3>
 
                 {availableFits.map(fit => (
 
-                    <label className="filter-checkbox" key={fit}>
+                    <label className="filter_checkbox" key={fit}>
 
                         <input
                             type="checkbox"

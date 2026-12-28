@@ -45,28 +45,28 @@ const CategoryLandingPage = () => {
 
 
     if (loading) {
-        return <h3>Loading categories...</h3>;
+        return <h3 className="heading_box">Loading categories...</h3>;
     }
 
     if (error) {
-        return <h3>{error}</h3>;
+        return <h3 className="heading_box">{error}</h3>;
     }
 
 
     return (
 
-        <div className="category-landing-page">
+        <div className="category_landing_page category_landing_wrapper">
 
-            <div className="category-landing-header">
+            <div className="category_landing_header">
 
-                <h1>{gender.toUpperCase()}</h1>
+                <h1 className="heading_box">{gender.toUpperCase()}</h1>
 
-                <p>Explore our latest collection</p>
+                <p className="detail_box">Explore our latest collection</p>
 
             </div>
 
 
-            <div className="category-landing-grid">
+            <div className="category_landing_grid">
 
                 {categories.length > 0 ? (
 
@@ -74,11 +74,11 @@ const CategoryLandingPage = () => {
 
                         <Link
                             to={`/${gender}/${category.slug}`}
-                            className="category-landing-card"
+                            className="category_landing_card"
                             key={category.id}
                         >
 
-                            <div className="category-landing-image">
+                            <div className="category_landing_image">
 
                                 <img
                                     src={
@@ -94,9 +94,9 @@ const CategoryLandingPage = () => {
 
                             </div>
 
-                            <div className="category-landing-info">
+                            <div className="category_landing_info">
 
-                                <h2>{category.name}</h2>
+                                <h2 className="heading_box">{category.name}</h2>
 
                                 <span>EXPLORE NOW →</span>
 
@@ -108,7 +108,7 @@ const CategoryLandingPage = () => {
 
                 ) : (
 
-                    <p>No categories available.</p>
+                    <p className="detail_box">No categories available.</p>
 
                 )}
 

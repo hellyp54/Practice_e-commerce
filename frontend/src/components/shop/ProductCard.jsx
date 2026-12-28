@@ -90,14 +90,14 @@ function ProductCard({ product }) {
 
     return (
 
-        <div className="shop-product-card">
+        <div className="shop_product_card shop_product_card_wrapper">
 
             <Link
                 to={`/product/${product.id}`}
-                className="shop-product-link"
+                className="shop_product_link"
             >
 
-                <div className="shop-product-image">
+                <div className="shop_product_image">
 
                     <img
                         src={`http://localhost:5000${product.image}`}
@@ -105,18 +105,18 @@ function ProductCard({ product }) {
                     />
 
                     {product.isNew && (
-                        <span className="product-badge">
+                        <span className="product_badge">
                             NEW
                         </span>
                     )}
 
                 </div>
 
-                <div className="shop-product-info">
+                <div className="shop_product_info">
 
-                    <h3>{product.name}</h3>
+                    <h3 className="heading_box">{product.name}</h3>
 
-                    <p>
+                    <p className="detail_box">
                         ${Number(product.price).toLocaleString("en-IN")}
                     </p>
 
@@ -126,7 +126,7 @@ function ProductCard({ product }) {
 
 
             <button
-                className={`product-wishlist-btn ${
+                className={`product_wishlist_btn ${
                     isWishlisted ? "active" : ""
                 }`}
                 onClick={handleWishlist}
